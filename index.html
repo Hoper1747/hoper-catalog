@@ -123,8 +123,21 @@ const SECTIONS = [
 const tg = window.Telegram && Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); try { gtag('set','user_properties',{tg_platform: tg.platform || "unknown", in_telegram: tg.initData ? "yes" : "no"}); clarity('set','tg_platform', tg.platform || "unknown"); clarity('set','in_telegram', tg.initData ? "yes" : "no"); } catch(e) {} }
 
-function track(name, params){ try { gtag('event', name, params || {}); } catch(e) {} try { clarity('event', name); } catch(e) {} }
-const itemP = it => ({items:[{item_id: it.code || it.id, item_name: it.title, item_category: it.category, item_brand: (it.f||{})["Бренд"]||"", price: it.price || 0}], currency:"UAH", value: it.price || 0});
+// Журнал для «Пульсу продажів»: події йдуть у Google Таблицю через Apps Script (LOG_URL порожній = вимкнено)
+const LOG_URL = "";
+const SID = Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
+const SRC = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get("src") || (tg && tg.initData ? "menu" : "web");
+let LQ = [], LT = 0;
+function logFlush(){ if (!LOG_URL || !LQ.length) return; const b = JSON.stringify(LQ.splice(0, 50)); try { fetch(LOG_URL, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain"}, body:b}); } catch(e) {} }
+function logEv(name, p){ if (!LOG_URL) return; p = p || {}; const it = (p.items||[])[0] || {}; const u = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {};
+  const who = name === "generate_lead";
+  LQ.push({ev:name, sid:SID, pl:(tg && tg.platform) || "web", src:SRC, id:it.item_id||p.item_id||"", name:it.item_name||"", price:it.price||"", st:p.avail||"", cat:it.item_category||"", sec:p.section||"", q:p.search_term||"", n:p.results, fk:p.filter_name||"", fv:p.filter_value||"", ls:p.lead_source||"", list:p.list||"",
+    uid: who ? String(u.id||"") : "", un: who ? [u.first_name,u.last_name].filter(Boolean).join(" ") : "", uu: who && u.username ? "@"+u.username : ""});
+  clearTimeout(LT); if (name === "generate_lead") logFlush(); else LT = setTimeout(logFlush, 4000); }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") logFlush(); });
+function track(name, params){ try { gtag('event', name, params || {}); } catch(e) {} try { clarity('event', name); } catch(e) {} try { logEv(name, params); } catch(e) {} }
+logEv("open", {});
+const itemP = it => ({items:[{item_id: it.code || it.id, item_name: it.title, item_category: it.category, item_brand: (it.f||{})["Бренд"]||"", price: it.price || 0}], currency:"UAH", value: it.price || 0, avail: it.avail || ""});
 let FAV = new Set();
 const FKEY = "fav";
 function loadFav(done){
@@ -246,7 +259,7 @@ function renderList(){
   if (state.sec === "fav" && !state.q.trim()) {
     if (!items.length) { list.append(el("div",{class:"empty"},"Тут будуть товари, які ви позначите ★. Натисніть зірочку на картці товару.")); return; }
     const txt = "Добрий день! Цікавлять товари з каталогу:\n" + items.map((x,i)=>`${i+1}. ${x.title}${x.code?" (арт. "+x.code+")":""}${x.price!=null?" — "+fmt(x.price):""}`).join("\n");
-    list.append(el("button",{class:"btn pri wide",onclick:()=>{track("generate_lead",{lead_source:"favorites", items_count:items.length, value:items.reduce((a,x)=>a+(x.price||0),0), currency:"UAH"}); openUrl(`https://t.me/${MANAGER}?text=`+encodeURIComponent(txt.slice(0,3500)));}},`💬 Надіслати список менеджеру (${items.length})`));
+    list.append(el("button",{class:"btn pri wide",onclick:()=>{track("generate_lead",{lead_source:"favorites", list:items.map(x=>(x.code||x.id)+" "+x.title).join("; ").slice(0,1500), items_count:items.length, value:items.reduce((a,x)=>a+(x.price||0),0), currency:"UAH"}); openUrl(`https://t.me/${MANAGER}?text=`+encodeURIComponent(txt.slice(0,3500)));}},`💬 Надіслати список менеджеру (${items.length})`));
   }
   if (!items.length) { list.append(el("div",{class:"empty"},"Нічого не знайдено. Напишіть нам, підберемо.")); return; }
   for (const it of items) {

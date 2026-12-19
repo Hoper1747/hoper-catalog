@@ -6,6 +6,13 @@
 <title>Каталог HOPER TRADE</title>
 <meta name="claude:search" content="Каталог магазину промислового обладнання у вигляді Telegram міні-додатка. Вкладки нове, б/в, інструмент і хімія, пошук, картки товарів з фото, ціною і наявністю, кнопки зв’язку з менеджером.">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YSH60LX6SW"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YSH60LX6SW', {send_page_view: true});
+</script>
 <style>
 :root{
   --bg:var(--tg-theme-bg-color,#f4f5f7);
@@ -109,8 +116,10 @@ const SECTIONS = [
   {id:"chem", name:"Хімія"},
 ];
 const tg = window.Telegram && Telegram.WebApp;
-if (tg) { tg.ready(); tg.expand(); }
+if (tg) { tg.ready(); tg.expand(); try { gtag('set','user_properties',{tg_platform: tg.platform || "unknown", in_telegram: tg.initData ? "yes" : "no"}); } catch(e) {} }
 
+function track(name, params){ try { gtag('event', name, params || {}); } catch(e) {} }
+const itemP = it => ({items:[{item_id: it.code || it.id, item_name: it.title, item_category: it.category, item_brand: (it.f||{})["Бренд"]||"", price: it.price || 0}], currency:"UAH", value: it.price || 0});
 let FAV = new Set();
 const FKEY = "fav";
 function loadFav(done){
@@ -126,7 +135,7 @@ function saveFav(){
 }
 function toggleFav(it, e){
   if (e) e.stopPropagation();
-  FAV.has(it.id) ? FAV.delete(it.id) : FAV.add(it.id);
+  FAV.has(it.id) ? FAV.delete(it.id) : (FAV.add(it.id), track("add_to_wishlist", itemP(it)));
   saveFav();
   if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
   renderTabs();
@@ -172,7 +181,7 @@ function renderTabs(){
   const t = $("#tabs"); t.textContent = "";
   for (const s of SECTIONS) {
     const n = s.id === "fav" ? FAV.size : DATA.filter(x => x.section === s.id).length;
-    t.append(el("button",{class:"tab",role:"tab","aria-selected":String(state.sec===s.id),onclick:()=>{state.sec=s.id;state.cat="";state.f={};render();}}, s.name, el("small",{},String(n))));
+    t.append(el("button",{class:"tab",role:"tab","aria-selected":String(state.sec===s.id),onclick:()=>{state.sec=s.id;state.cat="";state.f={};render();track("select_section",{section:s.name});}}, s.name, el("small",{},String(n))));
   }
 }
 function renderCats(){
@@ -214,7 +223,7 @@ function renderFacets(){
     const sel = el("select",{"aria-label":k});
     sel.append(el("option",{value:""}, k+": усі"));
     for (const v of vals) { const o = el("option",{value:v}, k==="Бренд" ? v : k.replace(/,.*$/,"")+": "+v); if (state.f[k]===v) o.selected = true; sel.append(o); }
-    sel.addEventListener("change", e => { if (e.target.value) state.f[k] = e.target.value; else delete state.f[k]; renderFacets(); renderList(); });
+    sel.addEventListener("change", e => { if (e.target.value) { state.f[k] = e.target.value; track("use_filter",{filter_name:k, filter_value:e.target.value}); } else delete state.f[k]; renderFacets(); renderList(); });
     box.append(sel);
   }
   if (Object.keys(state.f).length) box.append(el("button",{class:"reset",onclick:()=>{state.f={};renderFacets();renderList();}},"Скинути"));
@@ -232,7 +241,7 @@ function renderList(){
   if (state.sec === "fav" && !state.q.trim()) {
     if (!items.length) { list.append(el("div",{class:"empty"},"Тут будуть товари, які ви позначите ★. Натисніть зірочку на картці товару.")); return; }
     const txt = "Добрий день! Цікавлять товари з каталогу:\n" + items.map((x,i)=>`${i+1}. ${x.title}${x.code?" (арт. "+x.code+")":""}${x.price!=null?" — "+fmt(x.price):""}`).join("\n");
-    list.append(el("button",{class:"btn pri wide",onclick:()=>openUrl(`https://t.me/${MANAGER}?text=`+encodeURIComponent(txt.slice(0,3500)))},`💬 Надіслати список менеджеру (${items.length})`));
+    list.append(el("button",{class:"btn pri wide",onclick:()=>{track("generate_lead",{lead_source:"favorites", items_count:items.length, value:items.reduce((a,x)=>a+(x.price||0),0), currency:"UAH"}); openUrl(`https://t.me/${MANAGER}?text=`+encodeURIComponent(txt.slice(0,3500)));}},`💬 Надіслати список менеджеру (${items.length})`));
   }
   if (!items.length) { list.append(el("div",{class:"empty"},"Нічого не знайдено. Напишіть нам, підберемо.")); return; }
   for (const it of items) {
@@ -244,6 +253,7 @@ function renderList(){
 function render(){ renderTabs(); renderCats(); renderAv(); renderFacets(); renderList(); }
 
 function openItem(it){
+  track("view_item", itemP(it));
   const p = $("#panel"); p.textContent = "";
   const isPost = /^https:\/\/t\.me\//.test(it.url);
   p.append(
@@ -257,9 +267,9 @@ function openItem(it){
       it.price != null ? el("div",{class:"meta"},"Ціна з ПДВ. Доставка по Україні «Новою поштою».") : null,
       (it.specs && it.specs.length) ? el("table",{class:"specs"}, ...it.specs.map(r => Array.isArray(r) ? el("tr",{}, el("th",{},r[0]), el("td",{},r[1])) : el("tr",{}, el("td",{colspan:"2"},r)))) : null,
       el("div",{class:"btns"},
-        el("button",{class:"btn pri",onclick:()=>openUrl(`https://t.me/${MANAGER}?text=`+encodeURIComponent(`Добрий день! Цікавить ${it.title}${it.code?" (арт. "+it.code+")":""}${it.price!=null?", ціна "+fmt(it.price):""}. ${it.url}`))}, it.price==null ? "💬 Дізнатися ціну" : "💬 Замовити / запитати"),
-        el("button",{class:"btn sec",onclick:()=>openUrl(it.url)}, isPost ? "📢 Пост у каналі" : "🌐 Детальніше на сайті"),
-        el("a",{class:"btn sec",href:"tel:"+PHONE}, "📞 "+PHONE.replace(/(\+38)(\d{3})(\d{3})(\d{2})(\d{2})/,"$1 $2 $3 $4 $5"))
+        el("button",{class:"btn pri",onclick:()=>(track("generate_lead", Object.assign(itemP(it),{lead_source:"item"})), openUrl(`https://t.me/${MANAGER}?text=`+encodeURIComponent(`Добрий день! Цікавить ${it.title}${it.code?" (арт. "+it.code+")":""}${it.price!=null?", ціна "+fmt(it.price):""}. ${it.url}`)))}, it.price==null ? "💬 Дізнатися ціну" : "💬 Замовити / запитати"),
+        el("button",{class:"btn sec",onclick:()=>{track(isPost?"open_channel_post":"open_site",{item_id:it.code||it.id}); openUrl(it.url);}}, isPost ? "📢 Пост у каналі" : "🌐 Детальніше на сайті"),
+        el("a",{class:"btn sec",href:"tel:"+PHONE,onclick:()=>track("click_phone",{item_id:it.code||it.id})}, "📞 "+PHONE.replace(/(\+38)(\d{3})(\d{3})(\d{2})(\d{2})/,"$1 $2 $3 $4 $5"))
       )
     )
   );
@@ -270,10 +280,12 @@ function closeItem(){ $("#sheet").classList.remove("open"); if (tg) tg.BackButto
 $("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") closeItem(); });
 if (tg) tg.BackButton.onClick(closeItem);
 
-$("#favbtn").addEventListener("click", () => { state.sec = state.sec === "fav" ? "new" : "fav"; state.cat = ""; state.f = {}; render(); window.scrollTo(0,0); });
-$("#q").addEventListener("input", e => { state.q = e.target.value; renderAv(); renderFacets(); renderList(); });
-$("#av").addEventListener("change", e => { state.av = e.target.value; renderList(); });
-$("#cat").addEventListener("change", e => { state.cat = e.target.value; state.f = {}; renderFacets(); renderList(); });
+$("#favbtn").addEventListener("click", () => { track("open_favorites",{count:FAV.size}); state.sec = state.sec === "fav" ? "new" : "fav"; state.cat = ""; state.f = {}; render(); window.scrollTo(0,0); });
+let qT;
+$("#q").addEventListener("input", e => { state.q = e.target.value; renderAv(); renderFacets(); renderList();
+  clearTimeout(qT); const v = state.q.trim(); if (v.length > 1) qT = setTimeout(() => track("search",{search_term:v, results:pool().length}), 1500); });
+$("#av").addEventListener("change", e => { state.av = e.target.value; if (state.av) track("use_filter",{filter_name:"Наявність", filter_value:state.av}); renderList(); });
+$("#cat").addEventListener("change", e => { state.cat = e.target.value; if (state.cat) track("use_filter",{filter_name:"Категорія", filter_value:state.cat}); state.f = {}; renderFacets(); renderList(); });
 $("#sort").addEventListener("change", e => { state.sort = e.target.value; renderList(); });
 
 function load(d){

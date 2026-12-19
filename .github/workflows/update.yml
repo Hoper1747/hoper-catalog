@@ -1,0 +1,24 @@
+name: Оновлення каталогу
+on:
+  schedule:
+    - cron: "15 4 * * *"   # щодня о 06:15 за Києвом (зима)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python scripts/update.py
+      - name: Commit
+        run: |
+          git config user.name "catalog-bot"
+          git config user.email "catalog-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Автооновлення каталогу $(date +%F)" && git push)

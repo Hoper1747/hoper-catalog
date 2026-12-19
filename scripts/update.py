@@ -29,7 +29,11 @@ def parse(u):
         price=num(g(r'itemprop="price" content="([\d.]+)"').split(".")[0]) if g(r'itemprop="price" content="([\d.]+)"') else None,
         old=num(g(r'product-price__old[^>]*>\s*([\d\s\u00a0]+)')),
         avail=html.unescape((g(r'product-header__availability[^"]*"[^>]*>\s*([^<]+?)\s*<') or "").strip()),
-        img=g(r'<meta property="og:image" content="([^"]*)"'),crumbs=crumbs)
+        img=g(r'<meta property="og:image" content="([^"]*)"'),crumbs=crumbs,
+        specs=[(html.unescape(re.sub(r"\s+"," ",a)).strip(),html.unescape(re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",b))).strip())
+               for a,b in re.findall(r'product-features__cell-title">(.*?)</span>.*?<td class="product-features__cell">(.*?)</td>',s,re.S)],
+        gallery=list(dict.fromkeys(re.findall(r'gallery__link[^"]*"\s+data-href="([^"]+)"',s)))[:8],
+        brand=html.unescape((g(r'itemprop="brand"[\s\S]{0,200}?itemprop="name" content="([^"]*)"') or "").split(" – ")[0].strip()))
 out=[]
 with cf.ThreadPoolExecutor(3) as ex:
     for r in ex.map(parse,urls):
@@ -69,7 +73,21 @@ def item(x):
     try: im=img(x,iid)
     except Exception as e: print("img fail",x["url"],e,file=sys.stderr); im=""
     old=x["old"] if x["old"] and x["price"] and x["old"]>x["price"] else None
-    return dict(id=iid,section=sec,category=cat,title=title,code=x["code"],url=x["url"],img=im,price=x["price"] or None,old=old,avail=x["avail"])
+    specs=[(a,b) for a,b in x.get("specs",[]) if a and b and a not in("Виробник",)][:14]
+    brand=next((b for a,b in x.get("specs",[]) if a=="Виробник"),"") or x.get("brand","")
+    brand=brand.strip().upper() if brand else ""
+    brand={"FDB-MASCHINEN":"FDB MASCHINEN","FDB":"FDB MASCHINEN","DISPA":"DISPA MAKINA"}.get(brand,brand)
+    gal=["https://hoper-trade.com.ua"+re.sub(r"/\d+x\d+l\d+mc0/","/640x480l80mc0/",u) for u in x.get("gallery",[])]
+    f={}
+    if brand: f["Бренд"]=brand
+    m=re.search(r"(\d{3,5})\s*[×x]\s*(\d{1,2})\s*[×x]\s*([\d,.]+)\s*мм,?\s*([\d/]+)\s*TPI",title)
+    if m:
+        f["Довжина, мм"]=m.group(1); f["Ширина, мм"]=m.group(2); f["Товщина, мм"]=m.group(3).replace(".",","); f["TPI"]=m.group(4)
+    m=re.search(r"Ø\s*(\d+)\s*[×x]\s*([\d.,]+)\s*мм,\s*Z(\d+)",title)
+    if m:
+        f["Діаметр, мм"]=m.group(1); f["Посадка, мм"]=m.group(2).replace(",","."); f["Зубів (Z)"]=m.group(3)
+    return dict(id=iid,section=sec,category=cat,title=title,code=x["code"],url=x["url"],img=im,price=x["price"] or None,old=old,avail=x["avail"],
+                specs=specs,gallery=gal,f=f)
 with cf.ThreadPoolExecutor(4) as ex: items=list(ex.map(item,full))
 order={"В наявності":0,"Під замовлення":1,"Очікується":2,"Немає в наявності":3}
 items.sort(key=lambda i:(order.get(i["avail"],4)))

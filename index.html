@@ -58,7 +58,15 @@ main{padding:10px 12px 90px;display:grid;gap:10px;grid-template-columns:repeat(a
 .btn{display:block;text-align:center;padding:12px;border-radius:10px;border:0;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
 .btn.pri{background:var(--accent);color:var(--accent-text)}
 .btn.sec{background:var(--card);color:var(--accent);border:1px solid var(--sep)}
-.close{position:absolute;right:12px;margin-top:10px;background:rgba(0,0,0,.5);color:#fff;border:0;border-radius:999px;width:32px;height:32px;font-size:18px;cursor:pointer}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#fff}
+.gal .ph{flex:0 0 100%;scroll-snap-align:start}
+.galn{font-size:12px;color:var(--hint);text-align:center;padding:4px 0 0}
+.specs{width:100%;border-collapse:collapse;font-size:13.5px}
+.specs th,.specs td{padding:6px 4px;border-bottom:1px solid var(--sep);text-align:left;vertical-align:top}
+.specs th{color:var(--hint);font-weight:400;width:48%}
+.reset{padding:6px 10px;border-radius:8px;border:1px solid var(--sep);background:var(--card);color:var(--accent);font-size:13px;cursor:pointer}
+#facets select{flex:1 1 30%}
+.close{position:absolute;z-index:2;right:12px;margin-top:10px;background:rgba(0,0,0,.5);color:#fff;border:0;border-radius:999px;width:32px;height:32px;font-size:18px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -75,12 +83,14 @@ main{padding:10px 12px 90px;display:grid;gap:10px;grid-template-columns:repeat(a
       <option value="desc">Ціна ↓</option>
     </select>
   </div>
+  <div class="row" id="facets"></div>
 </header>
 <main id="list"></main>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
 
 <script>
 const PHONE = "+380967660902";
+const MANAGER = "Hopertrade";
 const SECTIONS = [
   {id:"new",  name:"Нове"},
   {id:"used", name:"Б/В"},
@@ -90,7 +100,7 @@ const SECTIONS = [
 const tg = window.Telegram && Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
 
-let DATA = [], state = {sec:"new", q:"", cat:"", av:"", sort:""};
+let DATA = [], state = {sec:"new", q:"", cat:"", av:"", sort:"", f:{}};
 const $ = s => document.querySelector(s);
 const fmt = n => n.toLocaleString("uk-UA").replace(/,/g," ") + " грн";
 
@@ -125,7 +135,7 @@ function renderTabs(){
   const t = $("#tabs"); t.textContent = "";
   for (const s of SECTIONS) {
     const n = DATA.filter(x => x.section === s.id).length;
-    t.append(el("button",{class:"tab",role:"tab","aria-selected":String(state.sec===s.id),onclick:()=>{state.sec=s.id;state.cat="";render();}}, s.name, el("small",{},String(n))));
+    t.append(el("button",{class:"tab",role:"tab","aria-selected":String(state.sec===s.id),onclick:()=>{state.sec=s.id;state.cat="";state.f={};render();}}, s.name, el("small",{},String(n))));
   }
 }
 function renderCats(){
@@ -144,12 +154,39 @@ function renderAv(){
   sel.append(el("option",{value:""},"Будь-яка наявність"));
   for (const a of avs) { const o = el("option",{value:a},a); if (a===state.av) o.selected = true; sel.append(o); }
 }
-function renderList(){
+function pool(){
   const q = state.q.trim().toLowerCase();
   let items = DATA.filter(x => q ? true : x.section === state.sec);
   if (!q && state.cat) items = items.filter(x => x.category === state.cat);
+  if (q) items = items.filter(x => (x.title+" "+x.code+" "+x.category+" "+((x.f||{})["Бренд"]||"")).toLowerCase().includes(q));
+  return items;
+}
+const numSort = (a,b) => (parseFloat(String(a).replace(",","."))||0) - (parseFloat(String(b).replace(",","."))||0) || String(a).localeCompare(String(b));
+function renderFacets(){
+  const box = $("#facets"); box.textContent = "";
+  const items = pool();
+  const keys = {};
+  for (const x of items) for (const k of Object.keys(x.f||{})) keys[k] = (keys[k]||0) + 1;
+  for (const k of Object.keys(state.f)) if (!keys[k]) delete state.f[k];
+  const shown = Object.keys(keys).filter(k => keys[k] >= Math.max(2, items.length*0.3));
+  for (const k of shown) {
+    // options from items matching the other selected facets
+    const other = items.filter(x => Object.entries(state.f).every(([kk,v]) => kk===k || (x.f||{})[kk]===v));
+    const vals = [...new Set(other.map(x => (x.f||{})[k]).filter(Boolean))].sort(k==="Бренд" ? undefined : numSort);
+    if (vals.length < 2 && !state.f[k]) continue;
+    const sel = el("select",{"aria-label":k});
+    sel.append(el("option",{value:""}, k+": усі"));
+    for (const v of vals) { const o = el("option",{value:v}, k==="Бренд" ? v : k.replace(/,.*$/,"")+": "+v); if (state.f[k]===v) o.selected = true; sel.append(o); }
+    sel.addEventListener("change", e => { if (e.target.value) state.f[k] = e.target.value; else delete state.f[k]; renderFacets(); renderList(); });
+    box.append(sel);
+  }
+  if (Object.keys(state.f).length) box.append(el("button",{class:"reset",onclick:()=>{state.f={};renderFacets();renderList();}},"Скинути"));
+  box.style.display = box.childElementCount ? "" : "none";
+}
+function renderList(){
+  let items = pool();
   if (state.av) items = items.filter(x => x.avail === state.av);
-  if (q) items = items.filter(x => (x.title+" "+x.code+" "+x.category).toLowerCase().includes(q));
+  for (const [k,v] of Object.entries(state.f)) items = items.filter(x => (x.f||{})[k] === v);
   if (state.sort) items = [...items].sort((a,b)=>{
     const pa = a.price ?? Infinity, pb = b.price ?? Infinity;
     return state.sort==="asc" ? pa-pb : (b.price??-1)-(a.price??-1);
@@ -162,21 +199,23 @@ function renderList(){
       el("div",{class:"b"}, el("div",{class:"t"}, it.title), availNode(it), priceNode(it))));
   }
 }
-function render(){ renderTabs(); renderCats(); renderAv(); renderList(); }
+function render(){ renderTabs(); renderCats(); renderAv(); renderFacets(); renderList(); }
 
 function openItem(it){
   const p = $("#panel"); p.textContent = "";
   const isPost = /^https:\/\/t\.me\//.test(it.url);
   p.append(
     el("button",{class:"close",onclick:closeItem,"aria-label":"Закрити"},"✕"),
-    el("div",{class:"ph"}, el("img",{src:it.img,alt:""})),
+    el("div",{class:"gal"}, ...((it.gallery && it.gallery.length ? it.gallery : [it.img]).map(u => el("div",{class:"ph"}, el("img",{src:u,alt:"",loading:"lazy"}))))),
+    (it.gallery && it.gallery.length > 1) ? el("div",{class:"galn"}, `${it.gallery.length} фото, гортайте →`) : null,
     el("div",{class:"in"},
       el("h2",{}, it.title),
       el("div",{class:"meta"}, [it.category, it.code ? "Арт. "+it.code : ""].filter(Boolean).join(" · ")),
       availNode(it), priceNode(it),
-      it.specs ? el("ul",{}, ...it.specs.map(s=>el("li",{},s))) : null,
+      it.price != null ? el("div",{class:"meta"},"Ціна з ПДВ. Доставка по Україні «Новою поштою».") : null,
+      (it.specs && it.specs.length) ? el("table",{class:"specs"}, ...it.specs.map(r => Array.isArray(r) ? el("tr",{}, el("th",{},r[0]), el("td",{},r[1])) : el("tr",{}, el("td",{colspan:"2"},r)))) : null,
       el("div",{class:"btns"},
-        el("button",{class:"btn pri",onclick:()=>openUrl("https://t.me/"+PHONE)}, "💬 Запитати менеджера"),
+        el("button",{class:"btn pri",onclick:()=>openUrl(`https://t.me/${MANAGER}?text=`+encodeURIComponent(`Добрий день! Цікавить ${it.title}${it.code?" (арт. "+it.code+")":""}${it.price!=null?", ціна "+fmt(it.price):""}. ${it.url}`))}, it.price==null ? "💬 Дізнатися ціну" : "💬 Замовити / запитати"),
         el("button",{class:"btn sec",onclick:()=>openUrl(it.url)}, isPost ? "📢 Пост у каналі" : "🌐 Детальніше на сайті"),
         el("a",{class:"btn sec",href:"tel:"+PHONE}, "📞 "+PHONE.replace(/(\+38)(\d{3})(\d{3})(\d{2})(\d{2})/,"$1 $2 $3 $4 $5"))
       )
@@ -189,9 +228,9 @@ function closeItem(){ $("#sheet").classList.remove("open"); if (tg) tg.BackButto
 $("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") closeItem(); });
 if (tg) tg.BackButton.onClick(closeItem);
 
-$("#q").addEventListener("input", e => { state.q = e.target.value; renderAv(); renderList(); });
+$("#q").addEventListener("input", e => { state.q = e.target.value; renderAv(); renderFacets(); renderList(); });
 $("#av").addEventListener("change", e => { state.av = e.target.value; renderList(); });
-$("#cat").addEventListener("change", e => { state.cat = e.target.value; renderList(); });
+$("#cat").addEventListener("change", e => { state.cat = e.target.value; state.f = {}; renderFacets(); renderList(); });
 $("#sort").addEventListener("change", e => { state.sort = e.target.value; renderList(); });
 
 function load(d){

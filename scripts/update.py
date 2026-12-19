@@ -69,7 +69,8 @@ def item(x):
         KW=[("фрез","Фрезерні"),("токар","Токарні"),("шліф","Шліфувальні"),("пил","Пили"),("згин","Згинальні"),("гиб","Згинальні"),("зор","ЗОР і МХР"),("мхр","ЗОР і МХР"),("тельфер","Підйомне обладнання"),("лебід","Підйомне обладнання"),("каретк","Підйомне обладнання")]
         cat=next((v for k,v in KW if k in t),"Інше")
         if sec=="chem": cat="ЗОР і МХР"
-    title=re.sub(r"\s+—\s+Hoper Trade$","",x["title"]).strip()
+    title=re.sub(r"\s+—\s+Hoper Trade$","",x["title"]).split(" | ")[0]
+    title=re.sub(r"\s+[—-]\s+купити.*$","",title,flags=re.I).strip()
     try: im=img(x,iid)
     except Exception as e: print("img fail",x["url"],e,file=sys.stderr); im=""
     old=x["old"] if x["old"] and x["price"] and x["old"]>x["price"] else None

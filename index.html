@@ -29,8 +29,8 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 12px 8p
 .tab{flex:0 0 auto;padding:7px 13px;border-radius:999px;border:1px solid var(--sep);background:var(--card);color:var(--text);font-size:14px;cursor:pointer}
 .tab[aria-selected=true]{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
 .tab small{opacity:.7;margin-left:4px}
-.row{display:flex;gap:8px;align-items:center;margin-top:8px;color:var(--hint);font-size:13px}
-.row select{flex:1;padding:6px 8px;border-radius:8px;border:1px solid var(--sep);background:var(--card);color:var(--text);font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;color:var(--hint);font-size:13px}
+.row select{flex:1 1 30%;min-width:0;padding:6px 8px;border-radius:8px;border:1px solid var(--sep);background:var(--card);color:var(--text);font-size:13px}
 .row label{display:flex;gap:5px;align-items:center;white-space:nowrap}
 main{padding:10px 12px 90px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .card{background:var(--card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;border:1px solid var(--sep)}
@@ -68,6 +68,7 @@ main{padding:10px 12px 90px;display:grid;gap:10px;grid-template-columns:repeat(a
   <div class="tabs" id="tabs" role="tablist"></div>
   <div class="row">
     <select id="cat"></select>
+    <select id="av"></select>
     <select id="sort">
       <option value="">Спершу популярні</option>
       <option value="asc">Ціна ↑</option>
@@ -89,7 +90,7 @@ const SECTIONS = [
 const tg = window.Telegram && Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
 
-let DATA = [], state = {sec:"new", q:"", cat:"", sort:""};
+let DATA = [], state = {sec:"new", q:"", cat:"", av:"", sort:""};
 const $ = s => document.querySelector(s);
 const fmt = n => n.toLocaleString("uk-UA").replace(/,/g," ") + " грн";
 
@@ -134,10 +135,20 @@ function renderCats(){
   for (const c of cats) { const o = el("option",{value:c},c); if (c===state.cat) o.selected = true; sel.append(o); }
   sel.style.display = cats.length > 1 ? "" : "none";
 }
+function renderAv(){
+  const sel = $("#av"); sel.textContent = "";
+  const pool = DATA.filter(x => state.q.trim() ? true : x.section === state.sec);
+  const order = ["В наявності","Під замовлення","Очікується","Немає в наявності"];
+  const avs = [...new Set(pool.map(x => x.avail).filter(Boolean))].sort((a,b)=>((order.indexOf(a)+1)||9)-((order.indexOf(b)+1)||9));
+  if (state.av && !avs.includes(state.av)) state.av = "";
+  sel.append(el("option",{value:""},"Будь-яка наявність"));
+  for (const a of avs) { const o = el("option",{value:a},a); if (a===state.av) o.selected = true; sel.append(o); }
+}
 function renderList(){
   const q = state.q.trim().toLowerCase();
   let items = DATA.filter(x => q ? true : x.section === state.sec);
   if (!q && state.cat) items = items.filter(x => x.category === state.cat);
+  if (state.av) items = items.filter(x => x.avail === state.av);
   if (q) items = items.filter(x => (x.title+" "+x.code+" "+x.category).toLowerCase().includes(q));
   if (state.sort) items = [...items].sort((a,b)=>{
     const pa = a.price ?? Infinity, pb = b.price ?? Infinity;
@@ -151,7 +162,7 @@ function renderList(){
       el("div",{class:"b"}, el("div",{class:"t"}, it.title), availNode(it), priceNode(it))));
   }
 }
-function render(){ renderTabs(); renderCats(); renderList(); }
+function render(){ renderTabs(); renderCats(); renderAv(); renderList(); }
 
 function openItem(it){
   const p = $("#panel"); p.textContent = "";
@@ -178,7 +189,8 @@ function closeItem(){ $("#sheet").classList.remove("open"); if (tg) tg.BackButto
 $("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") closeItem(); });
 if (tg) tg.BackButton.onClick(closeItem);
 
-$("#q").addEventListener("input", e => { state.q = e.target.value; renderList(); });
+$("#q").addEventListener("input", e => { state.q = e.target.value; renderAv(); renderList(); });
+$("#av").addEventListener("change", e => { state.av = e.target.value; renderList(); });
 $("#cat").addEventListener("change", e => { state.cat = e.target.value; renderList(); });
 $("#sort").addEventListener("change", e => { state.sort = e.target.value; renderList(); });
 

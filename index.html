@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Каталог HOPER TRADE</title>
+<meta name="claude:search" content="Каталог магазину промислового обладнання у вигляді Telegram міні-додатка. Вкладки нове, б/в, інструмент і хімія, пошук, картки товарів з фото, ціною і наявністю, кнопки зв’язку з менеджером.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:var(--tg-theme-bg-color,#f4f5f7);
+  --card:var(--tg-theme-section-bg-color,#ffffff);
+  --text:var(--tg-theme-text-color,#14171f);
+  --hint:var(--tg-theme-hint-color,#6b7280);
+  --accent:var(--tg-theme-button-color,#1f4fd1);
+  --accent-text:var(--tg-theme-button-text-color,#ffffff);
+  --sep:color-mix(in srgb,var(--hint) 22%,transparent);
+  --ok:#17a35a; --warn:#c77700;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 12px 8px;border-bottom:1px solid var(--sep)}
+.brand{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.brand b{font-size:17px;letter-spacing:.3px}
+.brand span{color:var(--hint);font-size:12px}
+.search{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--sep);background:var(--card);color:var(--text);font-size:15px;outline:none}
+.tabs{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:7px 13px;border-radius:999px;border:1px solid var(--sep);background:var(--card);color:var(--text);font-size:14px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.tab small{opacity:.7;margin-left:4px}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px;color:var(--hint);font-size:13px}
+.row select{flex:1;padding:6px 8px;border-radius:8px;border:1px solid var(--sep);background:var(--card);color:var(--text);font-size:13px}
+.row label{display:flex;gap:5px;align-items:center;white-space:nowrap}
+main{padding:10px 12px 90px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.card{background:var(--card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;border:1px solid var(--sep)}
+.card .ph{aspect-ratio:4/3;background:#fff;display:flex;align-items:center;justify-content:center}
+.card img{width:100%;height:100%;object-fit:contain}
+.card .b{padding:8px 10px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .t{font-size:13.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.price{font-weight:700;font-size:15px;margin-top:auto}
+.price s{color:var(--hint);font-weight:400;font-size:12px;margin-left:4px}
+.price.ask{font-weight:600;color:var(--hint);font-size:13px}
+.av{font-size:12px;color:var(--ok)}
+.av.wait{color:var(--warn)}
+.empty{grid-column:1/-1;text-align:center;color:var(--hint);padding:40px 0}
+/* detail sheet */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:10;align-items:flex-end}
+.sheet.open{display:flex}
+.panel{background:var(--bg);width:100%;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding-bottom:20px}
+.panel .ph{background:#fff;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.panel .ph img{width:100%;height:100%;object-fit:contain}
+.panel .in{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.panel h2{font-size:17px;margin:0;line-height:1.3}
+.meta{color:var(--hint);font-size:13px}
+.panel ul{margin:0;padding-left:18px}
+.btns{display:grid;gap:8px;margin-top:6px}
+.btn{display:block;text-align:center;padding:12px;border-radius:10px;border:0;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--accent);color:var(--accent-text)}
+.btn.sec{background:var(--card);color:var(--accent);border:1px solid var(--sep)}
+.close{position:absolute;right:12px;margin-top:10px;background:rgba(0,0,0,.5);color:#fff;border:0;border-radius:999px;width:32px;height:32px;font-size:18px;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>⚙️ HOPER TRADE · Каталог</b><span id="upd"></span></div>
+  <input id="q" class="search" type="search" placeholder="Пошук: назва, бренд, артикул" autocomplete="off">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="row">
+    <select id="cat"></select>
+    <select id="sort">
+      <option value="">Спершу популярні</option>
+      <option value="asc">Ціна ↑</option>
+      <option value="desc">Ціна ↓</option>
+    </select>
+  </div>
+</header>
+<main id="list"></main>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+
+<script>
+const PHONE = "+380967660902";
+const SECTIONS = [
+  {id:"new",  name:"Нове"},
+  {id:"used", name:"Б/В"},
+  {id:"tools",name:"Інструмент"},
+  {id:"chem", name:"Хімія"},
+];
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+
+let DATA = [], state = {sec:"new", q:"", cat:"", sort:""};
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString("uk-UA").replace(/,/g," ") + " грн";
+
+function openUrl(u){
+  if (!u) return;
+  if (tg && /^https:\/\/t\.me\//.test(u)) tg.openTelegramLink(u);
+  else if (tg && /^https?:/.test(u)) tg.openLink(u);
+  else location.href = u;
+}
+
+function el(tag, attrs={}, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) e.append(k);
+  return e;
+}
+
+function priceNode(it){
+  if (it.price == null) return el("div",{class:"price ask"},"Ціна за запитом");
+  const p = el("div",{class:"price"}, fmt(it.price));
+  if (it.old && it.old > it.price) p.append(el("s",{}, fmt(it.old)));
+  return p;
+}
+function availNode(it){
+  const ok = /наявн/i.test(it.avail) && !/немає/i.test(it.avail);
+  return el("div",{class:"av"+(ok?"":" wait")}, it.avail || "");
+}
+
+function renderTabs(){
+  const t = $("#tabs"); t.textContent = "";
+  for (const s of SECTIONS) {
+    const n = DATA.filter(x => x.section === s.id).length;
+    t.append(el("button",{class:"tab",role:"tab","aria-selected":String(state.sec===s.id),onclick:()=>{state.sec=s.id;state.cat="";render();}}, s.name, el("small",{},String(n))));
+  }
+}
+function renderCats(){
+  const sel = $("#cat"); sel.textContent = "";
+  const cats = [...new Set(DATA.filter(x=>x.section===state.sec).map(x=>x.category))];
+  sel.append(el("option",{value:""},"Усі категорії"));
+  for (const c of cats) { const o = el("option",{value:c},c); if (c===state.cat) o.selected = true; sel.append(o); }
+  sel.style.display = cats.length > 1 ? "" : "none";
+}
+function renderList(){
+  const q = state.q.trim().toLowerCase();
+  let items = DATA.filter(x => q ? true : x.section === state.sec);
+  if (!q && state.cat) items = items.filter(x => x.category === state.cat);
+  if (q) items = items.filter(x => (x.title+" "+x.code+" "+x.category).toLowerCase().includes(q));
+  if (state.sort) items = [...items].sort((a,b)=>{
+    const pa = a.price ?? Infinity, pb = b.price ?? Infinity;
+    return state.sort==="asc" ? pa-pb : (b.price??-1)-(a.price??-1);
+  });
+  const list = $("#list"); list.textContent = "";
+  if (!items.length) { list.append(el("div",{class:"empty"},"Нічого не знайдено. Напишіть нам, підберемо.")); return; }
+  for (const it of items) {
+    list.append(el("div",{class:"card",onclick:()=>openItem(it)},
+      el("div",{class:"ph"}, el("img",{src:it.img,alt:"",loading:"lazy"})),
+      el("div",{class:"b"}, el("div",{class:"t"}, it.title), availNode(it), priceNode(it))));
+  }
+}
+function render(){ renderTabs(); renderCats(); renderList(); }
+
+function openItem(it){
+  const p = $("#panel"); p.textContent = "";
+  const isPost = /^https:\/\/t\.me\//.test(it.url);
+  p.append(
+    el("button",{class:"close",onclick:closeItem,"aria-label":"Закрити"},"✕"),
+    el("div",{class:"ph"}, el("img",{src:it.img,alt:""})),
+    el("div",{class:"in"},
+      el("h2",{}, it.title),
+      el("div",{class:"meta"}, [it.category, it.code ? "Арт. "+it.code : ""].filter(Boolean).join(" · ")),
+      availNode(it), priceNode(it),
+      it.specs ? el("ul",{}, ...it.specs.map(s=>el("li",{},s))) : null,
+      el("div",{class:"btns"},
+        el("button",{class:"btn pri",onclick:()=>openUrl("https://t.me/"+PHONE)}, "💬 Запитати менеджера"),
+        el("button",{class:"btn sec",onclick:()=>openUrl(it.url)}, isPost ? "📢 Пост у каналі" : "🌐 Детальніше на сайті"),
+        el("a",{class:"btn sec",href:"tel:"+PHONE}, "📞 "+PHONE.replace(/(\+38)(\d{3})(\d{3})(\d{2})(\d{2})/,"$1 $2 $3 $4 $5"))
+      )
+    )
+  );
+  $("#sheet").classList.add("open");
+  if (tg) { tg.BackButton.show(); }
+}
+function closeItem(){ $("#sheet").classList.remove("open"); if (tg) tg.BackButton.hide(); }
+$("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") closeItem(); });
+if (tg) tg.BackButton.onClick(closeItem);
+
+$("#q").addEventListener("input", e => { state.q = e.target.value; renderList(); });
+$("#cat").addEventListener("change", e => { state.cat = e.target.value; renderList(); });
+$("#sort").addEventListener("change", e => { state.sort = e.target.value; renderList(); });
+
+function load(d){
+  DATA = d.items;
+  $("#upd").textContent = "оновлено " + d.updated.split("-").reverse().join(".");
+  render();
+}
+if (window.__DATA) load(window.__DATA);
+else fetch("data.json?"+Date.now()).then(r=>r.json()).then(load)
+  .catch(()=>{ $("#list").append(el("div",{class:"empty"},"Не вдалося завантажити каталог. Спробуйте пізніше.")); });
+</script>
+</body>
+</html>

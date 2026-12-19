@@ -22,7 +22,12 @@ html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 -apple-s
 header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 12px 8px;border-bottom:1px solid var(--sep)}
 .brand{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
 .brand b{font-size:17px;letter-spacing:.3px}
-.brand span{color:var(--hint);font-size:12px}
+.brand{align-items:center!important}
+.brand span#upd{display:block;color:var(--hint);font-size:11px;font-weight:400}
+.favtop{flex:0 0 auto;padding:7px 12px;border-radius:999px;border:1px solid var(--sep);background:var(--card);color:var(--text);font-size:14px;font-weight:600;cursor:pointer}
+.favtop span{display:inline-block;min-width:20px;padding:0 6px;margin-left:2px;border-radius:999px;background:#f5a400;color:#fff;font-size:12px}
+.favtop.on{background:#f5a400;color:#fff;border-color:#f5a400}
+.favtop.on span{background:#fff;color:#f5a400}
 .search{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--sep);background:var(--card);color:var(--text);font-size:15px;outline:none}
 .tabs{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
@@ -77,7 +82,7 @@ main{padding:10px 12px 90px;display:grid;gap:10px;grid-template-columns:repeat(a
 </head>
 <body>
 <header>
-  <div class="brand"><b>⚙️ HOPER TRADE · Каталог</b><span id="upd"></span></div>
+  <div class="brand"><div><b>⚙️ HOPER TRADE · Каталог</b><span id="upd"></span></div><button id="favbtn" class="favtop">★ Обране <span id="favn">0</span></button></div>
   <input id="q" class="search" type="search" placeholder="Пошук: назва, бренд, артикул" autocomplete="off">
   <div class="tabs" id="tabs" role="tablist"></div>
   <div class="row">
@@ -102,7 +107,6 @@ const SECTIONS = [
   {id:"used", name:"Б/В"},
   {id:"tools",name:"Інструмент"},
   {id:"chem", name:"Хімія"},
-  {id:"fav",  name:"★ Обране"},
 ];
 const tg = window.Telegram && Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
@@ -163,6 +167,8 @@ function availNode(it){
 }
 
 function renderTabs(){
+  $("#favn").textContent = FAV.size;
+  $("#favbtn").classList.toggle("on", state.sec === "fav");
   const t = $("#tabs"); t.textContent = "";
   for (const s of SECTIONS) {
     const n = s.id === "fav" ? FAV.size : DATA.filter(x => x.section === s.id).length;
@@ -242,7 +248,7 @@ function openItem(it){
   const isPost = /^https:\/\/t\.me\//.test(it.url);
   p.append(
     el("button",{class:"close",onclick:closeItem,"aria-label":"Закрити"},"✕"),
-    el("div",{class:"gal"}, ...((it.gallery && it.gallery.length ? it.gallery : [it.img]).map(u => el("div",{class:"ph"}, el("img",{src:u,alt:"",loading:"lazy"}))))),
+    el("div",{class:"gal"}, ...((it.gallery && it.gallery.length ? it.gallery : [it.img]).map(u => el("div",{class:"ph"}, el("img",{src:u,alt:""}))))),
     (it.gallery && it.gallery.length > 1) ? el("div",{class:"galn"}, `${it.gallery.length} фото, гортайте →`) : null,
     el("div",{class:"in"},
       el("div",{class:"hrow"}, el("h2",{}, it.title), favBtn(it,"fav big")),
@@ -264,6 +270,7 @@ function closeItem(){ $("#sheet").classList.remove("open"); if (tg) tg.BackButto
 $("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") closeItem(); });
 if (tg) tg.BackButton.onClick(closeItem);
 
+$("#favbtn").addEventListener("click", () => { state.sec = state.sec === "fav" ? "new" : "fav"; state.cat = ""; state.f = {}; render(); window.scrollTo(0,0); });
 $("#q").addEventListener("input", e => { state.q = e.target.value; renderAv(); renderFacets(); renderList(); });
 $("#av").addEventListener("change", e => { state.av = e.target.value; renderList(); });
 $("#cat").addEventListener("change", e => { state.cat = e.target.value; state.f = {}; renderFacets(); renderList(); });

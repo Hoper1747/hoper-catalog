@@ -114,6 +114,7 @@ main{padding:10px 12px 90px;display:grid;gap:10px;grid-template-columns:repeat(a
 <script>
 const PHONE = "+380967660902";
 const MANAGER = "Hopertrade";
+const PARTS = {"ARG-260-Plus-E":"arg-260-plus-e"}; // артикул товару → каталог запчастин parts/<slug>.json
 const SECTIONS = [
   {id:"new",  name:"Нове"},
   {id:"used", name:"Б/В"},
@@ -286,6 +287,7 @@ function openItem(it){
       (it.specs && it.specs.length) ? el("table",{class:"specs"}, ...it.specs.map(r => Array.isArray(r) ? el("tr",{}, el("th",{},r[0]), el("td",{},r[1])) : el("tr",{}, el("td",{colspan:"2"},r)))) : null,
       el("div",{class:"btns"},
         el("button",{class:"btn pri",onclick:()=>(track("generate_lead", Object.assign(itemP(it),{lead_source:"item"})), openUrl(`https://t.me/${MANAGER}?text=`+encodeURIComponent(`Добрий день! Цікавить ${it.title}${it.code?" (арт. "+it.code+")":""}${it.price!=null?", ціна "+fmt(it.price):""}. ${it.url}`)))}, it.price==null ? "💬 Дізнатися ціну" : "💬 Замовити / запитати"),
+        PARTS[it.code] ? el("button",{class:"btn sec",onclick:()=>{track("open_parts",{item_id:it.code}); location.href="parts.html?m="+PARTS[it.code];}}, "🔧 Запчастини та схеми") : null,
         el("button",{class:"btn sec",onclick:()=>{track(isPost?"open_channel_post":"open_site",{item_id:it.code||it.id}); openUrl(it.url);}}, isPost ? "📢 Пост у каналі" : "🌐 Детальніше на сайті"),
         el("a",{class:"btn sec",href:"tel:"+PHONE,onclick:()=>track("click_phone",{item_id:it.code||it.id})}, "📞 "+PHONE.replace(/(\+38)(\d{3})(\d{3})(\d{2})(\d{2})/,"$1 $2 $3 $4 $5"))
       )

@@ -84,6 +84,10 @@ main{padding:10px 12px 100px}
 .plate img{width:100%;border-radius:8px;border:1px solid var(--sep);margin-top:8px;background:#fff}
 .plate label{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:14px;font-weight:600;cursor:pointer}
 .plate input{width:20px;height:20px;flex:0 0 auto;margin-top:1px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}
+.chip{flex:0 0 auto;padding:7px 13px;border-radius:999px;border:1px solid var(--sep);background:var(--card);color:var(--text);font-size:14px;cursor:pointer}
+.chip.on{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.ch{font-weight:700;font-size:15px;margin:12px 0 8px}
 .empty{color:var(--hint);text-align:center;padding:30px 10px}
 .done{text-align:center;padding:24px 8px}
 .done .big{font-size:42px}
@@ -110,7 +114,8 @@ function el(tag, attrs, ...kids){ const e=document.createElement(tag); for (cons
 function track(n,p){ try{ gtag("event",n,p||{}); }catch(e){} }
 function openUrl(u){ if (tg && /^https:\/\/t\.me\//.test(u)) tg.openTelegramLink(u); else window.open(u,"_blank"); }
 
-const slug = (new URLSearchParams(location.search).get("m") || "arg-260-plus-e").replace(/[^a-z0-9-]/g,"");
+const slug = (new URLSearchParams(location.search).get("m") || "").replace(/[^a-z0-9-]/g,"");
+let IDX = null, icat = "";
 let D = null, view = {name:"home"}, cart = [], q = "";
 const KEY = "parts-cart-"+slug;
 function loadCart(){ try { cart = JSON.parse(localStorage.getItem(KEY)||"[]"); } catch(e){ cart=[]; } }
@@ -127,13 +132,14 @@ function addPart(a,p){
 function go(v){ view=v; window.scrollTo(0,0); render(); }
 function back(){
   if ($("#sheet").classList.contains("show")) return closeSheet();
-  if (view.name==="home") { location.href = "./" ; return; }
+  if (view.name==="index") { location.href = "./"; return; }
+  if (view.name==="home") { location.href = "parts.html"; return; }
   if (view.name==="done") return go({name:"home"});
   go({name:"home"});
 }
 $("#back").addEventListener("click", back);
 if (tg && tg.BackButton) { tg.BackButton.onClick(back); tg.BackButton.show(); }
-$("#q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); if (view.name!=="home") view={name:"home"}; render(); });
+$("#q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); if (view.name!=="home" && view.name!=="index") view={name:"home"}; render(); });
 
 function openSheet(nodes){ const s=$("#sheet"); s.replaceChildren(...nodes); s.classList.add("show"); $("#sbg").classList.add("show"); }
 function closeSheet(){ $("#sheet").classList.remove("show"); $("#sbg").classList.remove("show"); document.querySelectorAll(".hs.on,.pr.on").forEach(x=>x.classList.remove("on")); }
@@ -149,6 +155,30 @@ function partRow(a,p,opts){
       el("small",null,p.en),
       p.check ? el("small",{class:"chk"},"⚠ номер для 260 plus E підтвердить менеджер") : null),
     el("button",{class:"add"+(c?" in":""),onclick:(e)=>{e.stopPropagation(); addPart(a,p); if (opts&&opts.after) opts.after();}}, c?"✓ У запиті":"+ До запиту"));
+}
+
+function renderIndex(m){
+  m.append(el("div",{class:"info"},el("b",null,"Запчастини за схемами виробника. "),"Оберіть свій верстат, знайдіть деталь на схемі і надішліть запит менеджеру. Наявність, ціну і термін менеджер перевірить і відповість. Список верстатів поступово поповнюється."));
+  const cats = IDX.categories.filter(c=>c.machines.length);
+  if (cats.length>1) {
+    const t=el("div",{class:"chips"});
+    [{id:"",name:"Усі"}].concat(cats).forEach(c=>t.append(el("button",{class:"chip"+(icat===c.id?" on":""),onclick:()=>{icat=c.id;render();}},c.name)));
+    m.append(t);
+  }
+  let any=false;
+  for (const c of cats) {
+    if (icat && c.id!==icat) continue;
+    const ms=c.machines.filter(x=>!q || (x.brand+" "+x.model+" "+x.title).toLowerCase().includes(q));
+    if (!ms.length) continue; any=true;
+    m.append(el("div",{class:"ch"},c.name));
+    const g=el("div",{class:"grid"});
+    ms.forEach(x=>g.append(el("div",{class:"asm",onclick:()=>{track("select_item",{item_list_name:"parts index",item_id:x.code}); location.href="parts.html?m="+x.slug;}},
+      el("div",{class:"ph"},el("img",{src:x.img,alt:x.title,loading:"lazy"})),
+      el("div",{class:"b"},x.brand+" "+x.model,el("small",null,"Схеми і запчастини")))));
+    m.append(g);
+  }
+  if (!any) m.append(el("div",{class:"empty"},"Такого верстата в розділі поки немає. Напишіть менеджеру: допоможемо підібрати запчастину.",el("br"),
+    el("button",{class:"add ghost",style:"margin-top:10px",onclick:()=>openUrl(`https://t.me/${MANAGER}?text=`+encodeURIComponent("Добрий день! Потрібна запчастина для верстата: "+$("#q").value))},"💬 Написати менеджеру")));
 }
 
 function renderHome(m){
@@ -257,16 +287,20 @@ function renderDone(m){
 
 function render(){
   const m=$("#main"); m.replaceChildren();
-  $("#q").style.display = view.name==="home" ? "" : "none";
-  if (view.name==="home") renderHome(m); else if (view.name==="asm") renderAsm(m); else if (view.name==="cart") renderCart(m); else renderDone(m);
+  $("#q").style.display = (view.name==="home"||view.name==="index") ? "" : "none";
+  if (view.name==="index") renderIndex(m); else if (view.name==="home") renderHome(m); else if (view.name==="asm") renderAsm(m); else if (view.name==="cart") renderCart(m); else renderDone(m);
   const bar=$("#bar"); const n=cart.reduce((s,c)=>s+c.qty,0);
-  bar.classList.toggle("show", view.name!=="cart" && view.name!=="done" && cart.length>0);
+  bar.classList.toggle("show", view.name!=="index" && view.name!=="cart" && view.name!=="done" && cart.length>0);
   $("#barbtn").textContent = `Запит менеджеру: ${cart.length} поз. (${n} шт) →`;
 }
 $("#barbtn").addEventListener("click",()=>go({name:"cart"}));
 
 function load(d){ D=d; $("#h1").textContent="Запчастини · "+D.model; $("#h2").textContent=D.assemblies.length+" вузлів · схеми виробника"; loadCart(); render(); track("view_item_list",{item_list_name:"parts "+D.model}); }
-if (window.PARTS_DATA) load(window.PARTS_DATA);
+if (!slug) {
+  view={name:"index"}; $("#h1").textContent="🔧 Запчастини"; $("#q").placeholder="Пошук верстата: марка або модель";
+  fetch("parts/index.json?"+Date.now()).then(r=>r.json()).then(d=>{ IDX=d; const n=d.categories.reduce((s,c)=>s+c.machines.length,0); $("#h2").textContent="Верстатів зі схемами: "+n; render(); track("view_item_list",{item_list_name:"parts index"}); })
+    .catch(()=>{ $("#main").replaceChildren(el("div",{class:"empty"},"Не вдалося завантажити розділ запчастин.")); });
+}
 else fetch("parts/"+slug+".json?"+Date.now()).then(r=>r.json()).then(load).catch(()=>{ $("#main").replaceChildren(el("div",{class:"empty"},"Не вдалося завантажити каталог запчастин.")); });
 </script>
 </body>

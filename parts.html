@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Запчастини · HOPER TRADE</title>
+<meta name="claude:search" content="Каталог запчастин верстата у вигляді Telegram міні-додатка. Вибухові схеми вузлів з клікабельними номерами позицій, список деталей з номерами виробника, кошик запиту і надсилання запиту менеджеру з фото шильдика.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YSH60LX6SW"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YSH60LX6SW', {send_page_view: true});
+</script>
+<style>
+:root{
+  --bg:var(--tg-theme-bg-color,#f4f5f7);
+  --card:var(--tg-theme-section-bg-color,#ffffff);
+  --text:var(--tg-theme-text-color,#14171f);
+  --hint:var(--tg-theme-hint-color,#6b7280);
+  --accent:var(--tg-theme-button-color,#1f4fd1);
+  --accent-text:var(--tg-theme-button-text-color,#ffffff);
+  --sep:color-mix(in srgb,var(--hint) 22%,transparent);
+  --warn:#c77700; --hot:#f5a400;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 12px 8px;border-bottom:1px solid var(--sep)}
+.top{display:flex;align-items:center;gap:8px}
+.top .back{flex:0 0 auto;border:1px solid var(--sep);background:var(--card);color:var(--text);border-radius:999px;padding:6px 11px;font-size:14px;cursor:pointer}
+.top .ttl{flex:1;min-width:0}
+.top .ttl b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .ttl span{display:block;color:var(--hint);font-size:12px}
+.search{width:100%;margin-top:8px;padding:9px 12px;border-radius:10px;border:1px solid var(--sep);background:var(--card);color:var(--text);font-size:15px;outline:none}
+main{padding:10px 12px 100px}
+.info{background:var(--card);border:1px solid var(--sep);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--hint);margin-bottom:10px}
+.info b{color:var(--text)}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.asm{background:var(--card);border:1px solid var(--sep);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.asm .ph{aspect-ratio:4/3;background:#fff;display:flex;align-items:center;justify-content:center;padding:6px}
+.asm img{max-width:100%;max-height:100%;object-fit:contain}
+.asm .b{padding:8px 10px 10px;font-size:13.5px;line-height:1.3}
+.asm .b small{display:block;color:var(--hint);font-size:12px;margin-top:3px}
+.note{background:color-mix(in srgb,var(--warn) 12%,var(--card));border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);border-radius:10px;padding:8px 10px;font-size:13px;margin:8px 0}
+.dtools{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:2px 0 6px;color:var(--hint);font-size:12.5px}
+.dtools button{border:1px solid var(--sep);background:var(--card);color:var(--text);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}
+.dwrap{background:#fff;border:1px solid var(--sep);border-radius:12px;overflow:auto;-webkit-overflow-scrolling:touch}
+.diagram{position:relative;width:100%}
+.diagram.zoom{width:220%}
+.diagram img{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.hs{position:absolute;transform:translate(-50%,-50%);min-width:26px;height:26px;border-radius:13px;border:2px solid rgba(31,79,209,.55);background:rgba(31,79,209,.08);cursor:pointer;padding:0}
+.hs.na{border-color:rgba(120,120,120,.35);background:rgba(120,120,120,.06)}
+.hs.on{border-color:var(--hot);background:rgba(245,164,0,.28);box-shadow:0 0 0 3px rgba(245,164,0,.35)}
+.hs.in{border-color:#17a35a;background:rgba(23,163,90,.18)}
+.list{margin-top:12px;background:var(--card);border:1px solid var(--sep);border-radius:12px;overflow:hidden}
+.pr{display:flex;gap:10px;align-items:center;padding:9px 10px;border-top:1px solid var(--sep)}
+.pr:first-child{border-top:0}
+.pr.on{background:rgba(245,164,0,.14)}
+.pr .pos{flex:0 0 30px;height:30px;border-radius:15px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer}
+.pr .nm{flex:1;min-width:0;cursor:pointer}
+.pr .nm b{display:block;font-size:14px;font-weight:600}
+.pr .nm small{display:block;color:var(--hint);font-size:12px}
+.pr .nm .chk{color:var(--warn)}
+.add{flex:0 0 auto;border:0;border-radius:10px;background:var(--accent);color:var(--accent-text);font-size:13px;font-weight:600;padding:8px 10px;cursor:pointer;white-space:nowrap}
+.add.in{background:#17a35a}
+.add.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--sep);display:none}
+.bar.show{display:block}
+.btn{width:100%;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:700;background:var(--accent);color:var(--accent-text);cursor:pointer}
+.btn[disabled]{opacity:.45;cursor:default}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--card);border-radius:16px 16px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));max-height:75vh;overflow:auto;display:none}
+.sheet.show,.sheet-bg.show{display:block}
+.sheet h3{margin:0 0 8px;font-size:16px}
+.sheet .pr{padding:9px 0}
+.cart .pr .qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:15px;border:1px solid var(--sep);background:var(--card);color:var(--text);font-size:16px;cursor:pointer}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+.fld{display:block;margin:12px 0 0}
+.fld span{display:block;font-size:13px;color:var(--hint);margin-bottom:4px}
+.fld input,.fld textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--sep);background:var(--card);color:var(--text);font-size:15px;font-family:inherit}
+.plate{margin-top:14px;background:var(--card);border:1px solid var(--sep);border-radius:12px;padding:10px 12px}
+.plate img{width:100%;border-radius:8px;border:1px solid var(--sep);margin-top:8px;background:#fff}
+.plate label{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:14px;font-weight:600;cursor:pointer}
+.plate input{width:20px;height:20px;flex:0 0 auto;margin-top:1px}
+.empty{color:var(--hint);text-align:center;padding:30px 10px}
+.done{text-align:center;padding:24px 8px}
+.done .big{font-size:42px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <button class="back" id="back">←</button>
+    <div class="ttl"><b id="h1">Запчастини</b><span id="h2"></span></div>
+  </div>
+  <input class="search" id="q" type="search" placeholder="Пошук: назва або номер деталі" autocomplete="off">
+</header>
+<main id="main"></main>
+<div class="bar" id="bar"><button class="btn" id="barbtn"></button></div>
+<div class="sheet-bg" id="sbg"></div>
+<div class="sheet" id="sheet"></div>
+<script>
+const MANAGER = "Hopertrade";
+const tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData !== undefined ? Telegram.WebApp : null;
+if (tg) { try { tg.ready(); tg.expand(); } catch(e){} }
+const $ = s => document.querySelector(s);
+function el(tag, attrs, ...kids){ const e=document.createElement(tag); for (const k in (attrs||{})) { const v=attrs[k]; if (k==="class") e.className=v; else if (k.startsWith("on")) e.addEventListener(k.slice(2),v); else if (v!==false && v!=null) e.setAttribute(k,v===true?"":v); } for (const c of kids.flat()) if (c!=null && c!==false) e.append(c.nodeType?c:document.createTextNode(c)); return e; }
+function track(n,p){ try{ gtag("event",n,p||{}); }catch(e){} }
+function openUrl(u){ if (tg && /^https:\/\/t\.me\//.test(u)) tg.openTelegramLink(u); else window.open(u,"_blank"); }
+
+const slug = (new URLSearchParams(location.search).get("m") || "arg-260-plus-e").replace(/[^a-z0-9-]/g,"");
+let D = null, view = {name:"home"}, cart = [], q = "";
+const KEY = "parts-cart-"+slug;
+function loadCart(){ try { cart = JSON.parse(localStorage.getItem(KEY)||"[]"); } catch(e){ cart=[]; } }
+function saveCart(){ try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch(e){} }
+const pkey = (a,p) => a.id+":"+p.pos+":"+p.code;
+const inCart = (a,p) => cart.find(c=>c.k===pkey(a,p));
+function addPart(a,p){
+  const c = inCart(a,p);
+  if (c) cart = cart.filter(x=>x!==c);
+  else { cart.push({k:pkey(a,p), asm:a.title, pos:p.pos, code:p.code, uk:p.uk, en:p.en, check:p.check, qty:1}); track("add_to_cart",{lead_source:"parts", item_id:p.code, item_name:p.en, model:D.model}); }
+  saveCart(); render();
+}
+
+function go(v){ view=v; window.scrollTo(0,0); render(); }
+function back(){
+  if ($("#sheet").classList.contains("show")) return closeSheet();
+  if (view.name==="home") { location.href = "./" ; return; }
+  if (view.name==="done") return go({name:"home"});
+  go({name:"home"});
+}
+$("#back").addEventListener("click", back);
+if (tg && tg.BackButton) { tg.BackButton.onClick(back); tg.BackButton.show(); }
+$("#q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); if (view.name!=="home") view={name:"home"}; render(); });
+
+function openSheet(nodes){ const s=$("#sheet"); s.replaceChildren(...nodes); s.classList.add("show"); $("#sbg").classList.add("show"); }
+function closeSheet(){ $("#sheet").classList.remove("show"); $("#sbg").classList.remove("show"); document.querySelectorAll(".hs.on,.pr.on").forEach(x=>x.classList.remove("on")); }
+$("#sbg").addEventListener("click", closeSheet);
+
+function partRow(a,p,opts){
+  const c = inCart(a,p);
+  return el("div",{class:"pr","data-pos":p.pos},
+    el("div",{class:"pos",onclick:()=>opts&&opts.onPos&&opts.onPos(p.pos)}, String(p.pos)),
+    el("div",{class:"nm",onclick:()=>opts&&opts.onPos&&opts.onPos(p.pos)},
+      el("b",null,p.uk),
+      el("small",null,(p.code?"арт. "+p.code:"арт. уточнить менеджер")+" · "+p.pcs+(/[a-zа-я]/i.test(p.pcs)?"":" шт")+" у вузлі"+(opts&&opts.showAsm?" · "+a.title:"")),
+      el("small",null,p.en),
+      p.check ? el("small",{class:"chk"},"⚠ номер для 260 plus E підтвердить менеджер") : null),
+    el("button",{class:"add"+(c?" in":""),onclick:(e)=>{e.stopPropagation(); addPart(a,p); if (opts&&opts.after) opts.after();}}, c?"✓ У запиті":"+ До запиту"));
+}
+
+function renderHome(m){
+  if (q.length>1) {
+    const hits=[]; for (const a of D.assemblies) for (const p of a.parts) if ((p.uk+" "+p.en+" "+p.code).toLowerCase().includes(q)) hits.push([a,p]);
+    if (!hits.length) return m.append(el("div",{class:"empty"},"Нічого не знайдено. Спробуйте інше слово або номер."));
+    const l=el("div",{class:"list"}); hits.slice(0,80).forEach(([a,p])=>l.append(partRow(a,p,{showAsm:true,onPos:()=>go({name:"asm",id:a.id,hl:p.pos})})));
+    m.append(l); return;
+  }
+  m.append(el("div",{class:"info"},el("b",null,"Як замовити деталь. "),"Відкрийте вузол, знайдіть деталь на схемі і натисніть її номер. Додайте потрібні деталі до запиту і надішліть менеджеру разом з фото шильдика верстата. Наявність, ціну і термін постачання менеджер перевірить і відповість вам."));
+  const g=el("div",{class:"grid"});
+  for (const a of D.assemblies) g.append(el("div",{class:"asm",onclick:()=>go({name:"asm",id:a.id})},
+    el("div",{class:"ph"},el("img",{src:a.img,alt:a.title,loading:"lazy"})),
+    el("div",{class:"b"},a.title,el("small",null,a.parts.length+" деталей"))));
+  m.append(g);
+  m.append(el("div",{class:"info",style:"margin-top:10px"},"Не знайшли потрібну деталь? Додайте будь-яку деталь або одразу відкрийте запит і опишіть її в коментарі. ",
+    el("button",{class:"add ghost",style:"margin-top:8px",onclick:()=>go({name:"cart"})},"Відкрити запит")));
+}
+
+function renderAsm(m){
+  const a = D.assemblies.find(x=>x.id===view.id); if (!a) return go({name:"home"});
+  m.append(el("div",{style:"font-weight:700;font-size:16px;margin-bottom:2px"},a.title), el("div",{style:"color:var(--hint);font-size:12px"},a.en));
+  if (a.note) m.append(el("div",{class:"note"},"⚠ "+a.note));
+  const dg = el("div",{class:"diagram"+(view.zoom?" zoom":"")}, el("img",{src:a.img,alt:a.title}));
+  const byPos = {}; a.parts.forEach(p=>(byPos[p.pos]=byPos[p.pos]||[]).push(p));
+  function highlight(pos){
+    document.querySelectorAll(".hs").forEach(h=>h.classList.toggle("on", h.dataset.l.split(",").includes(String(pos))));
+    document.querySelectorAll(".list .pr").forEach(r=>r.classList.toggle("on", r.dataset.pos===String(pos)));
+  }
+  function showPos(labels){
+    highlight(labels[0]);
+    const nodes=[el("h3",null,"Позиція "+labels.join(", "))];
+    for (const pos of labels) {
+      if (byPos[pos]) byPos[pos].forEach(p=>nodes.push(partRow(a,p,{after:()=>showPos(labels)})));
+      else nodes.push(el("div",{class:"empty",style:"padding:10px 0"},"Поз. "+pos+" не стосується ARG 260 plus E."));
+    }
+    nodes.push(el("button",{class:"btn",style:"margin-top:12px",onclick:closeSheet},"Готово"));
+    openSheet(nodes);
+  }
+  for (const h of a.hotspots) {
+    const has = h.l.some(p=>byPos[p]); const added = h.l.some(p=>(byPos[p]||[]).some(x=>inCart(a,x)));
+    dg.append(el("button",{class:"hs"+(has?"":" na")+(added?" in":""),"data-l":h.l.join(","),style:`left:${h.x}%;top:${h.y}%`,"aria-label":"Позиція "+h.l.join(","),onclick:()=>showPos(h.l)}));
+  }
+  m.append(el("div",{class:"dtools"},el("span",null,"Натисніть номер на схемі"),
+    el("button",{onclick:()=>{view.zoom=!view.zoom; render();}}, view.zoom?"🔍 Зменшити":"🔍 Збільшити")));
+  m.append(el("div",{class:"dwrap"},dg));
+  const l=el("div",{class:"list"});
+  a.parts.forEach(p=>l.append(partRow(a,p,{onPos:(pos)=>{ highlight(pos); $(".dwrap").scrollIntoView({behavior:"smooth",block:"center"}); }})));
+  m.append(l);
+  m.append(el("div",{style:"color:var(--hint);font-size:12px;margin-top:8px"},"Джерело: "+D.source+", стор. "+a.page+"."));
+  if (view.hl) setTimeout(()=>highlight(view.hl),50);
+}
+
+let lastUrl = "";
+const form = {serial:"", year:"", comment:"", plate:false};
+function renderCart(m){
+  m.append(el("div",{style:"font-weight:700;font-size:16px;margin-bottom:8px"},"Запит на запчастини"));
+  const l=el("div",{class:"list cart"});
+  if (!cart.length) l.append(el("div",{class:"empty"},"Деталей у запиті поки немає. Можна описати потрібне в коментарі."));
+  cart.forEach(c=>l.append(el("div",{class:"pr"},
+    el("div",{class:"pos"},String(c.pos)),
+    el("div",{class:"nm"},el("b",null,c.uk),el("small",null,(c.code?"арт. "+c.code:"арт. уточнить менеджер")+" · "+c.asm)),
+    el("div",{class:"qty"},
+      el("button",{onclick:()=>{ c.qty--; if (c.qty<1) cart=cart.filter(x=>x!==c); saveCart(); render(); }},"−"),
+      el("span",null,String(c.qty)),
+      el("button",{onclick:()=>{ c.qty++; saveCart(); render(); }},"+")))));
+  m.append(l);
+  const inp=(k,label,ph,type)=>el("label",{class:"fld"},el("span",null,label),
+    el(type==="ta"?"textarea":"input",{value:form[k],placeholder:ph,rows:type==="ta"?3:null,oninput:e=>{form[k]=e.target.value;}}));
+  const fs=[inp("serial","Серійний номер (Serial No. на шильдику)","наприклад 22/09/0062"), inp("year","Рік випуску (Year)","наприклад 2021"), inp("comment","Коментар","що зламалось, або деталь, якої немає на схемах","ta")];
+  if (form.comment) fs[2].querySelector("textarea").value=form.comment;
+  m.append(...fs);
+  const cb=el("input",{type:"checkbox",onchange:e=>{form.plate=e.target.checked; upd();}}); cb.checked=form.plate;
+  m.append(el("div",{class:"plate"},
+    el("b",null,"📷 Фото шильдика обов'язкове"),
+    el("div",{style:"font-size:13.5px;color:var(--hint);margin-top:4px"},"Шильдик – табличка на верстаті з моделлю, роком і серійним номером. За ним менеджер перевірить, що номери деталей підходять саме до вашого верстата. Після натискання кнопки відкриється чат з менеджером: прикріпіть фото шильдика туди."),
+    el("img",{src:D.nameplate,alt:"Приклад шильдика Pilous"}),
+    el("div",{style:"font-size:12px;color:var(--hint);margin-top:4px"},"Приклад шильдика Pilous"),
+    el("label",null,cb,"Я надішлю фото шильдика в чат менеджеру")));
+  const send=el("button",{class:"btn",style:"margin-top:14px",onclick:sendReq},"💬 Надіслати запит менеджеру");
+  function upd(){ send.disabled = !form.plate || (!cart.length && !form.comment.trim()); }
+  upd(); m.append(send);
+  m.querySelectorAll("input,textarea").forEach(x=>x.addEventListener("input",upd));
+}
+function sendReq(){
+  const L=["Добрий день! Запит на запчастини.","Верстат: "+D.model];
+  if (form.serial.trim()) L.push("Серійний №: "+form.serial.trim());
+  if (form.year.trim()) L.push("Рік випуску: "+form.year.trim());
+  if (cart.length) { L.push(""); cart.forEach((c,i)=>L.push(`${i+1}) ${c.asm}, поз. ${c.pos}: ${c.uk} (${c.en})${c.code?", арт. "+c.code:""} – ${c.qty} шт`)); }
+  if (form.comment.trim()) { L.push(""); L.push("Коментар: "+form.comment.trim()); }
+  L.push(""); L.push("📷 Фото шильдика надсилаю наступним повідомленням.");
+  const txt=L.join("\n").slice(0,3500);
+  track("generate_lead",{lead_source:"parts", model:D.model, items_count:cart.length, list:cart.map(c=>c.code+" x"+c.qty).join("; ").slice(0,500)});
+  lastUrl=`https://t.me/${MANAGER}?text=`+encodeURIComponent(txt);
+  openUrl(lastUrl);
+  go({name:"done"});
+}
+function renderDone(m){
+  m.append(el("div",{class:"done"},el("div",{class:"big"},"📷"),
+    el("h3",null,"Залишився один крок"),
+    el("p",null,"У чаті з менеджером надішліть текст запиту і прикріпіть фото шильдика верстата. Менеджер перевірить наявність, ціну і термін та відповість вам."),
+    lastUrl ? el("p",null,el("a",{href:lastUrl,target:"_blank",rel:"noopener"},"Чат не відкрився? Відкрити чат з менеджером")) : null,
+    el("button",{class:"btn",onclick:()=>{ cart=[]; saveCart(); form.serial=form.year=form.comment=""; form.plate=false; go({name:"home"}); }},"Запит надіслано, очистити список"),
+    el("button",{class:"add ghost",style:"margin-top:10px",onclick:()=>go({name:"cart"})},"Повернутися до запиту")));
+}
+
+function render(){
+  const m=$("#main"); m.replaceChildren();
+  $("#q").style.display = view.name==="home" ? "" : "none";
+  if (view.name==="home") renderHome(m); else if (view.name==="asm") renderAsm(m); else if (view.name==="cart") renderCart(m); else renderDone(m);
+  const bar=$("#bar"); const n=cart.reduce((s,c)=>s+c.qty,0);
+  bar.classList.toggle("show", view.name!=="cart" && view.name!=="done" && cart.length>0);
+  $("#barbtn").textContent = `Запит менеджеру: ${cart.length} поз. (${n} шт) →`;
+}
+$("#barbtn").addEventListener("click",()=>go({name:"cart"}));
+
+function load(d){ D=d; $("#h1").textContent="Запчастини · "+D.model; $("#h2").textContent=D.assemblies.length+" вузлів · схеми виробника"; loadCart(); render(); track("view_item_list",{item_list_name:"parts "+D.model}); }
+if (window.PARTS_DATA) load(window.PARTS_DATA);
+else fetch("parts/"+slug+".json?"+Date.now()).then(r=>r.json()).then(load).catch(()=>{ $("#main").replaceChildren(el("div",{class:"empty"},"Не вдалося завантажити каталог запчастин.")); });
+</script>
+</body>
+</html>

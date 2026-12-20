@@ -91,6 +91,62 @@
      "title": "Стрічкопильний верстат Pilous ARG 330 plus F",
      "img": "img/p/s6ed7b5a18b.jpg",
      "code": "ARG-330-Plus-F"
+    },
+    {
+     "slug": "arg-260-cf-nc",
+     "brand": "Pilous",
+     "model": "ARG 260 CF-NC automat",
+     "title": "Стрічкопильний верстат Pilous ARG 260 CF-NC automat",
+     "img": "img/p/s043094a91f.jpg",
+     "code": "ARG 260 CF-NC automat"
+    },
+    {
+     "slug": "arg-300-cf-nc",
+     "brand": "Pilous",
+     "model": "ARG 300 CF-NC automat",
+     "title": "Стрічкопильний верстат Pilous ARG 300 CF-NC automat",
+     "img": "img/p/s75c776871f.jpg",
+     "code": "ARG 300 CF-NC"
+    },
+    {
+     "slug": "arg-300-dct-cf-nc",
+     "brand": "Pilous",
+     "model": "ARG 300 DCT CF-NC automat",
+     "title": "Стрічкопильний верстат Pilous ARG 300 DCT CF-NC automat",
+     "img": "img/p/sb19c86e3c7.jpg",
+     "code": "ARG-300-DCT-CF-NC-AUTOMAT"
+    },
+    {
+     "slug": "arg-330-cf-nc",
+     "brand": "Pilous",
+     "model": "ARG 330 CF-NC automat",
+     "title": "Стрічкопильний верстат Pilous ARG 330 CF-NC automat",
+     "img": "img/p/s0e2ae05a04.jpg",
+     "code": "ARG 330 CF-NC automat"
+    },
+    {
+     "slug": "arg-330-dc-cf-nc",
+     "brand": "Pilous",
+     "model": "ARG 330 DC CF-NC automat",
+     "title": "Стрічкопильний верстат Pilous ARG 330 DC CF-NC automat",
+     "img": "img/p/s271451fbb8.jpg",
+     "code": "ARG-330-DC-CF-NC-AUTOMAT"
+    },
+    {
+     "slug": "dynamic-2-6",
+     "brand": "Pilous",
+     "model": "Dynamic 2.6",
+     "title": "Стрічкопильний верстат Pilous Dynamic 2.6",
+     "img": "img/p/s7584f89475.jpg",
+     "code": "Dynamic 2.6"
+    },
+    {
+     "slug": "dynamic-3-0",
+     "brand": "Pilous",
+     "model": "Dynamic 3.0",
+     "title": "Стрічкопильний верстат Pilous Dynamic 3.0",
+     "img": "img/p/sb0adf3a62b.jpg",
+     "code": "Dynamic 3.0"
     }
    ]
   }

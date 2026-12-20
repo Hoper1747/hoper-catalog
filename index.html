@@ -132,7 +132,7 @@ main{padding:10px 12px 90px;display:grid;gap:10px;grid-template-columns:repeat(a
 <script>
 const PHONE = "+380967660902";
 const MANAGER = "Hopertrade";
-const PARTS = {"ARG-200-PLUS": "arg-200-plus", "ARG-235": "arg-235", "ARG-235-Plus": "arg-235-plus", "ARG-260": "arg-260", "ARG-260-Plus-E": "arg-260-plus-e", "ARG-260-Plus": "arg-260-plus", "ARG-300-F": "arg-300-f", "ARG-300-Plus-F": "arg-300-plus-f", "ARG-330-Plus-F": "arg-330-plus-f"}; // артикул товару → каталог запчастин parts/<slug>.json
+const PARTS = {"ARG-200-PLUS": "arg-200-plus", "ARG-235": "arg-235", "ARG-235-Plus": "arg-235-plus", "ARG-260": "arg-260", "ARG-260-Plus-E": "arg-260-plus-e", "ARG-260-Plus": "arg-260-plus", "ARG-300-F": "arg-300-f", "ARG-300-Plus-F": "arg-300-plus-f", "ARG-330-Plus-F": "arg-330-plus-f", "ARG 260 CF-NC automat": "arg-260-cf-nc", "ARG 300 CF-NC": "arg-300-cf-nc", "ARG-300-DCT-CF-NC-AUTOMAT": "arg-300-dct-cf-nc", "ARG 330 CF-NC automat": "arg-330-cf-nc", "ARG-330-DC-CF-NC-AUTOMAT": "arg-330-dc-cf-nc", "Dynamic 2.6": "dynamic-2-6", "Dynamic 3.0": "dynamic-3-0"}; // артикул товару → каталог запчастин parts/<slug>.json
 const SECTIONS = [
   {id:"new",  name:"Нове"},
   {id:"used", name:"Б/В"},
@@ -292,7 +292,7 @@ function renderList(){
 function render(){ renderTabs(); renderCats(); renderAv(); renderFacets(); renderList(); }
 
 // Комплектація та розхідники (поки серія Pilous ARG): kits/<file>.json, ключ — slug із PARTS
-const KITFILE = {"arg-":"pilous-arg"};
+const KITFILE = {"arg-":"pilous-arg","dynamic-":"pilous-arg"};
 let KITS = {};
 function kitFor(slug, cb){
   const f = Object.keys(KITFILE).find(k => slug.startsWith(k)); if (!f) return;
@@ -314,7 +314,7 @@ function renderKit(box, it, slug, k, sel, upd){
     blades.length ? miniList(blades) : el("div",{class:"sub"},"Полотна цього розміру виготовимо під замовлення, напишіть менеджеру."),
     cool.length ? el("div",{class:"sub"},"Охолоджувальна рідина (ЗОР)") : null,
     cool.length ? miniList(cool) : null,
-    el("button",{class:"linkbtn",onclick:()=>{track("open_parts",{item_id:it.code,from:"kit"}); location.href="parts.html?m="+slug;}},"🔧 Гідравлічна олія HV 46 і зношувані деталі → у схемах запчастин")
+    el("button",{class:"linkbtn",onclick:()=>{track("open_parts",{item_id:it.code,from:"kit"}); location.href="parts.html?m="+slug;}},(/^arg-\d+(-plus)?(-[ef])?(-plus-[ef])?$/.test(slug) ? "🔧 Гідравлічна олія HV 46 і зношувані деталі → у схемах запчастин" : "🔧 Зношувані деталі (напрямні, підшипники, щітки) → у схемах запчастин"))
   ));
   const opts = el("div",{class:"kit"},
     el("h3",{},"⚙️ Комплектація"),

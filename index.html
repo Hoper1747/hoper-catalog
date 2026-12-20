@@ -124,7 +124,7 @@ const tg = window.Telegram && Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); try { gtag('set','user_properties',{tg_platform: tg.platform || "unknown", in_telegram: tg.initData ? "yes" : "no"}); clarity('set','tg_platform', tg.platform || "unknown"); clarity('set','in_telegram', tg.initData ? "yes" : "no"); } catch(e) {} }
 
 // Журнал для «Пульсу продажів»: події йдуть у Google Таблицю через Apps Script (LOG_URL порожній = вимкнено)
-const LOG_URL = "";
+const LOG_URL = "https://script.google.com/macros/s/AKfycbyy2ThBCoJZ322OT4IHwSxYiJ3w_ss0RNm8-o8K1gsWVwGUQrBs-DeWyave21bPre2P/exec";
 const SID = Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
 const SRC = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get("src") || (tg && tg.initData ? "menu" : "web");
 let LQ = [], LT = 0;

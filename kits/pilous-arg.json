@@ -1,0 +1,732 @@
+{
+ "source": "Посібник Pilous ARG і pilous.cz (розділ Accessories)",
+ "coolant_cat": "ЗОР і МХР",
+ "models": {
+  "arg-200-plus": {
+   "code": "ARG-200-PLUS",
+   "blade": {
+    "size": "2490×20×0,9",
+    "l": "2490",
+    "w": "20",
+    "t": "0,9"
+   },
+   "standard": [
+    "Простий упор довжини",
+    "Система охолодження з насосом (бак ~15 л)",
+    "Гідравлічний демпфер опускання рами"
+   ],
+   "options": [
+    {
+     "id": "VP",
+     "name": "Вертикальний притиск VP",
+     "desc": "Для різання матеріалу пакетами: надійний притиск зверху.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/VP_c2455dcf81e3d8b8358121b58d18d5d8.jpg"
+    },
+    {
+     "id": "LA",
+     "name": "Галогенна лампа LA 50",
+     "desc": "Освітлення робочої зони верстата.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LA_50_02eb308c70047d216397675777e41809.jpg"
+    },
+    {
+     "id": "MM",
+     "name": "Змащення масляним туманом MM",
+     "desc": "Масляний туман на полотно замість ЗОР, коли різання профілю дає протікання.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/MM_dfc3bc4a2c11129f5eb55dc0b7e1ebec.jpg"
+    },
+    {
+     "id": "AUT",
+     "name": "Автоматичне опускання рами AUT",
+     "desc": "Рама сама опускається в різ із заданою швидкістю після пуску полотна. Зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/automatic_stop-start_89cd100434ee151fd25ad0284da58c12.jpg"
+    }
+   ]
+  },
+  "arg-235": {
+   "code": "ARG-235",
+   "blade": {
+    "size": "2710×27×0,9",
+    "l": "2710",
+    "w": "27",
+    "t": "0,9"
+   },
+   "standard": [
+    "Простий упор довжини",
+    "Система охолодження з насосом (бак ~15 л)",
+    "Гідравлічний демпфер опускання рами"
+   ],
+   "options": [
+    {
+     "id": "FR",
+     "name": "Частотний перетворювач FR",
+     "desc": "Плавне регулювання швидкості полотна 15–90 м/хв під матеріал.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/FR_d3ad7f8e6da1f8c7cf0ee9e03b9b44ff.jpg"
+    },
+    {
+     "id": "KL",
+     "name": "Лоток для заготовок KL",
+     "desc": "Відрізані заготовки скочуються в ящик, зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/KL_300_DCT_39df182fe7532e2fe39d49f3c4b8d7d0.jpg"
+    },
+    {
+     "id": "LA",
+     "name": "Галогенна лампа LA 50",
+     "desc": "Освітлення робочої зони верстата.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LA_50_02eb308c70047d216397675777e41809.jpg"
+    },
+    {
+     "id": "MM",
+     "name": "Змащення масляним туманом MM",
+     "desc": "Масляний туман на полотно замість ЗОР, коли різання профілю дає протікання.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/MM_dfc3bc4a2c11129f5eb55dc0b7e1ebec.jpg"
+    },
+    {
+     "id": "DR",
+     "name": "Упор довжини 500 мм DR",
+     "desc": "Масивний упор зі шкалою 500 мм для заготовок однакової довжини.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/DR105-130-200-235_435ad6295a8db342adb2c2e54b9922f8.jpg"
+    },
+    {
+     "id": "KDP",
+     "name": "Щітка очищення полотна",
+     "desc": "Сталева щітка знімає стружку з полотна за різом.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/KDP_1a3011fbf7ed507ee00c44e5413d9a0e.jpg"
+    },
+    {
+     "id": "CD",
+     "name": "Індикатор натягу полотна CD",
+     "desc": "Манометр для точного натягу полотна: довший ресурс і точніший різ.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/CD_b817e9b6991ee21e30d955ffcf48f0e2.jpg"
+    },
+    {
+     "id": "PV235",
+     "name": "Додатковий опорний ролик PV235",
+     "desc": "Для подачі довгих заготовок без рольганга, перед різом або після нього.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/pv235_e47f866b743e3d21182d925fda3bbaf5.jpg"
+    },
+    {
+     "id": "AUT",
+     "name": "Автоматичне опускання рами AUT",
+     "desc": "Рама сама опускається в різ із заданою швидкістю після пуску полотна. Зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/automatic_stop-start_89cd100434ee151fd25ad0284da58c12.jpg"
+    }
+   ]
+  },
+  "arg-235-plus": {
+   "code": "ARG-235-Plus",
+   "blade": {
+    "size": "2710×27×0,9",
+    "l": "2710",
+    "w": "27",
+    "t": "0,9"
+   },
+   "standard": [
+    "Простий упор довжини",
+    "Система охолодження з насосом (бак ~15 л)",
+    "Гідравлічний демпфер опускання рами"
+   ],
+   "options": [
+    {
+     "id": "FR",
+     "name": "Частотний перетворювач FR",
+     "desc": "Плавне регулювання швидкості полотна 15–90 м/хв під матеріал.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/FR_d3ad7f8e6da1f8c7cf0ee9e03b9b44ff.jpg"
+    },
+    {
+     "id": "VP",
+     "name": "Вертикальний притиск VP",
+     "desc": "Для різання матеріалу пакетами: надійний притиск зверху.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/235_plus_pritlak_2bd4d3eb6023b6bd79c7b44f0530ea39.jpg"
+    },
+    {
+     "id": "LA",
+     "name": "Галогенна лампа LA 50",
+     "desc": "Освітлення робочої зони верстата.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LA_50_02eb308c70047d216397675777e41809.jpg"
+    },
+    {
+     "id": "MM",
+     "name": "Змащення масляним туманом MM",
+     "desc": "Масляний туман на полотно замість ЗОР, коли різання профілю дає протікання.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/MM_dfc3bc4a2c11129f5eb55dc0b7e1ebec.jpg"
+    },
+    {
+     "id": "DR",
+     "name": "Упор довжини 500 мм DR",
+     "desc": "Масивний упор зі шкалою 500 мм для заготовок однакової довжини.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/DR105-130-200-235_435ad6295a8db342adb2c2e54b9922f8.jpg"
+    },
+    {
+     "id": "KDM",
+     "name": "Щітка очищення полотна KDM",
+     "desc": "Сталева щітка з приводом від шківа знімає стружку з полотна.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/kd235_793636f5647772638f1116dc286967c6.jpg"
+    },
+    {
+     "id": "CD",
+     "name": "Індикатор натягу полотна CD",
+     "desc": "Манометр для точного натягу полотна: довший ресурс і точніший різ.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/CD_b817e9b6991ee21e30d955ffcf48f0e2.jpg"
+    },
+    {
+     "id": "PV235",
+     "name": "Додатковий опорний ролик PV235",
+     "desc": "Для подачі довгих заготовок без рольганга, перед різом або після нього.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/pv235_e47f866b743e3d21182d925fda3bbaf5.jpg"
+    },
+    {
+     "id": "AUT",
+     "name": "Автоматичне опускання рами AUT",
+     "desc": "Рама сама опускається в різ із заданою швидкістю після пуску полотна. Зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/automatic_stop-start_89cd100434ee151fd25ad0284da58c12.jpg"
+    }
+   ]
+  },
+  "arg-260": {
+   "code": "ARG-260",
+   "blade": {
+    "size": "2880×27×0,9",
+    "l": "2880",
+    "w": "27",
+    "t": "0,9"
+   },
+   "standard": [
+    "Упор довжини зі шкалою 500 мм",
+    "Система охолодження з насосом (бак ~15 л)",
+    "Гідравлічний демпфер опускання рами"
+   ],
+   "options": [
+    {
+     "id": "FR",
+     "name": "Частотний перетворювач FR",
+     "desc": "Плавне регулювання швидкості полотна 15–90 м/хв під матеріал.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/FR_d3ad7f8e6da1f8c7cf0ee9e03b9b44ff.jpg"
+    },
+    {
+     "id": "VP",
+     "name": "Вертикальний притиск VP",
+     "desc": "Для різання матеріалу пакетами: надійний притиск зверху.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/VP_c2455dcf81e3d8b8358121b58d18d5d8.jpg"
+    },
+    {
+     "id": "KL",
+     "name": "Лоток для заготовок KL",
+     "desc": "Відрізані заготовки скочуються в ящик, зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/KL_300_DCT_39df182fe7532e2fe39d49f3c4b8d7d0.jpg"
+    },
+    {
+     "id": "LA",
+     "name": "Галогенна лампа LA 50",
+     "desc": "Освітлення робочої зони верстата.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LA_50_02eb308c70047d216397675777e41809.jpg"
+    },
+    {
+     "id": "MM",
+     "name": "Змащення масляним туманом MM",
+     "desc": "Масляний туман на полотно замість ЗОР, коли різання профілю дає протікання.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/MM_dfc3bc4a2c11129f5eb55dc0b7e1ebec.jpg"
+    },
+    {
+     "id": "LS",
+     "name": "Лазерний покажчик лінії різу LS",
+     "desc": "Проєктує лінію різу на заготовку: швидше й точніше виставляти довжину.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LS_747bb6c178c51ebad99af38490e7f89d.jpg"
+    },
+    {
+     "id": "KDM",
+     "name": "Щітка очищення полотна KDM",
+     "desc": "Сталева щітка з приводом від шківа знімає стружку з полотна.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/kd235_793636f5647772638f1116dc286967c6.jpg"
+    },
+    {
+     "id": "CD",
+     "name": "Індикатор натягу полотна CD",
+     "desc": "Манометр для точного натягу полотна: довший ресурс і точніший різ.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/CD_b817e9b6991ee21e30d955ffcf48f0e2.jpg"
+    },
+    {
+     "id": "AUT",
+     "name": "Автоматичне опускання рами AUT",
+     "desc": "Рама сама опускається в різ із заданою швидкістю після пуску полотна. Зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/automatic_stop-start_89cd100434ee151fd25ad0284da58c12.jpg"
+    }
+   ]
+  },
+  "arg-260-plus": {
+   "code": "ARG-260-Plus",
+   "blade": {
+    "size": "2880×27×0,9",
+    "l": "2880",
+    "w": "27",
+    "t": "0,9"
+   },
+   "standard": [
+    "Упор довжини зі шкалою 500 мм",
+    "Система охолодження з насосом (бак ~15 л)",
+    "Гідравлічний демпфер опускання рами"
+   ],
+   "options": [
+    {
+     "id": "FR",
+     "name": "Частотний перетворювач FR",
+     "desc": "Плавне регулювання швидкості полотна 15–90 м/хв під матеріал.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/FR_d3ad7f8e6da1f8c7cf0ee9e03b9b44ff.jpg"
+    },
+    {
+     "id": "VP",
+     "name": "Вертикальний притиск VP",
+     "desc": "Для різання матеріалу пакетами: надійний притиск зверху.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/VP_c2455dcf81e3d8b8358121b58d18d5d8.jpg"
+    },
+    {
+     "id": "KL",
+     "name": "Лоток для заготовок KL",
+     "desc": "Відрізані заготовки скочуються в ящик, зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/KL_300_DCT_39df182fe7532e2fe39d49f3c4b8d7d0.jpg"
+    },
+    {
+     "id": "LA",
+     "name": "Галогенна лампа LA 50",
+     "desc": "Освітлення робочої зони верстата.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LA_50_02eb308c70047d216397675777e41809.jpg"
+    },
+    {
+     "id": "MM",
+     "name": "Змащення масляним туманом MM",
+     "desc": "Масляний туман на полотно замість ЗОР, коли різання профілю дає протікання.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/MM_dfc3bc4a2c11129f5eb55dc0b7e1ebec.jpg"
+    },
+    {
+     "id": "LS",
+     "name": "Лазерний покажчик лінії різу LS",
+     "desc": "Проєктує лінію різу на заготовку: швидше й точніше виставляти довжину.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LS_747bb6c178c51ebad99af38490e7f89d.jpg"
+    },
+    {
+     "id": "KDM",
+     "name": "Щітка очищення полотна KDM",
+     "desc": "Сталева щітка з приводом від шківа знімає стружку з полотна.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/kd235_793636f5647772638f1116dc286967c6.jpg"
+    },
+    {
+     "id": "CD",
+     "name": "Індикатор натягу полотна CD",
+     "desc": "Манометр для точного натягу полотна: довший ресурс і точніший різ.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/CD_b817e9b6991ee21e30d955ffcf48f0e2.jpg"
+    },
+    {
+     "id": "AUT",
+     "name": "Автоматичне опускання рами AUT",
+     "desc": "Рама сама опускається в різ із заданою швидкістю після пуску полотна. Зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/automatic_stop-start_89cd100434ee151fd25ad0284da58c12.jpg"
+    }
+   ]
+  },
+  "arg-260-plus-e": {
+   "code": "ARG-260-Plus-E",
+   "blade": {
+    "size": "2880×27×0,9",
+    "l": "2880",
+    "w": "27",
+    "t": "0,9"
+   },
+   "standard": [
+    "Простий упор довжини",
+    "Система охолодження з насосом (бак ~15 л)",
+    "Гідравлічний демпфер опускання рами"
+   ],
+   "options": [
+    {
+     "id": "FR",
+     "name": "Частотний перетворювач FR",
+     "desc": "Плавне регулювання швидкості полотна 15–90 м/хв під матеріал.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/FR_d3ad7f8e6da1f8c7cf0ee9e03b9b44ff.jpg"
+    },
+    {
+     "id": "VP",
+     "name": "Вертикальний притиск VP",
+     "desc": "Для різання матеріалу пакетами: надійний притиск зверху.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/VP_c2455dcf81e3d8b8358121b58d18d5d8.jpg"
+    },
+    {
+     "id": "LA",
+     "name": "Галогенна лампа LA 50",
+     "desc": "Освітлення робочої зони верстата.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LA_50_02eb308c70047d216397675777e41809.jpg"
+    },
+    {
+     "id": "MM",
+     "name": "Змащення масляним туманом MM",
+     "desc": "Масляний туман на полотно замість ЗОР, коли різання профілю дає протікання.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/MM_dfc3bc4a2c11129f5eb55dc0b7e1ebec.jpg"
+    },
+    {
+     "id": "DR",
+     "name": "Упор довжини 500 мм DR",
+     "desc": "Масивний упор зі шкалою 500 мм для заготовок однакової довжини.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/DR260-300-330_0f0410a2e10168d02b1f661244bed9a1.jpg"
+    },
+    {
+     "id": "KDM",
+     "name": "Щітка очищення полотна KDM",
+     "desc": "Сталева щітка з приводом від шківа знімає стружку з полотна.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/kd235_793636f5647772638f1116dc286967c6.jpg"
+    },
+    {
+     "id": "CD",
+     "name": "Індикатор натягу полотна CD",
+     "desc": "Манометр для точного натягу полотна: довший ресурс і точніший різ.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/CD_b817e9b6991ee21e30d955ffcf48f0e2.jpg"
+    },
+    {
+     "id": "AUT",
+     "name": "Автоматичне опускання рами AUT",
+     "desc": "Рама сама опускається в різ із заданою швидкістю після пуску полотна. Зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/automatic_stop-start_89cd100434ee151fd25ad0284da58c12.jpg"
+    }
+   ]
+  },
+  "arg-300-f": {
+   "code": "ARG-300-F",
+   "blade": {
+    "size": "3150×27×0,9",
+    "l": "3150",
+    "w": "27",
+    "t": "0,9"
+   },
+   "standard": [
+    "Упор довжини зі шкалою 500 мм",
+    "Частотний перетворювач FR (15–90 м/хв)",
+    "Система охолодження з насосом (бак ~15 л)",
+    "Гідравлічний демпфер опускання рами"
+   ],
+   "options": [
+    {
+     "id": "VP",
+     "name": "Вертикальний притиск VP",
+     "desc": "Для різання матеріалу пакетами: надійний притиск зверху.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/VP_c2455dcf81e3d8b8358121b58d18d5d8.jpg"
+    },
+    {
+     "id": "KL",
+     "name": "Лоток для заготовок KL",
+     "desc": "Відрізані заготовки скочуються в ящик, зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/KL_300_DCT_39df182fe7532e2fe39d49f3c4b8d7d0.jpg"
+    },
+    {
+     "id": "LA",
+     "name": "Галогенна лампа LA 50",
+     "desc": "Освітлення робочої зони верстата.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LA_50_02eb308c70047d216397675777e41809.jpg"
+    },
+    {
+     "id": "MM",
+     "name": "Змащення масляним туманом MM",
+     "desc": "Масляний туман на полотно замість ЗОР, коли різання профілю дає протікання.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/MM_dfc3bc4a2c11129f5eb55dc0b7e1ebec.jpg"
+    },
+    {
+     "id": "LS",
+     "name": "Лазерний покажчик лінії різу LS",
+     "desc": "Проєктує лінію різу на заготовку: швидше й точніше виставляти довжину.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LS_747bb6c178c51ebad99af38490e7f89d.jpg"
+    },
+    {
+     "id": "KDM",
+     "name": "Щітка очищення полотна KDM",
+     "desc": "Сталева щітка з приводом від шківа знімає стружку з полотна.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/kd235_793636f5647772638f1116dc286967c6.jpg"
+    },
+    {
+     "id": "CD",
+     "name": "Індикатор натягу полотна CD",
+     "desc": "Манометр для точного натягу полотна: довший ресурс і точніший різ.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/CD_b817e9b6991ee21e30d955ffcf48f0e2.jpg"
+    },
+    {
+     "id": "AUT",
+     "name": "Автоматичне опускання рами AUT",
+     "desc": "Рама сама опускається в різ із заданою швидкістю після пуску полотна. Зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/automatic_stop-start_89cd100434ee151fd25ad0284da58c12.jpg"
+    }
+   ]
+  },
+  "arg-300-plus-e": {
+   "code": "",
+   "blade": {
+    "size": "3150×27×0,9",
+    "l": "3150",
+    "w": "27",
+    "t": "0,9"
+   },
+   "standard": [
+    "Простий упор довжини",
+    "Система охолодження з насосом (бак ~15 л)",
+    "Гідравлічний демпфер опускання рами"
+   ],
+   "options": [
+    {
+     "id": "FR",
+     "name": "Частотний перетворювач FR",
+     "desc": "Плавне регулювання швидкості полотна 15–90 м/хв під матеріал.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/FR_d3ad7f8e6da1f8c7cf0ee9e03b9b44ff.jpg"
+    },
+    {
+     "id": "VP",
+     "name": "Вертикальний притиск VP",
+     "desc": "Для різання матеріалу пакетами: надійний притиск зверху.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/VP_c2455dcf81e3d8b8358121b58d18d5d8.jpg"
+    },
+    {
+     "id": "LA",
+     "name": "Галогенна лампа LA 50",
+     "desc": "Освітлення робочої зони верстата.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LA_50_02eb308c70047d216397675777e41809.jpg"
+    },
+    {
+     "id": "MM",
+     "name": "Змащення масляним туманом MM",
+     "desc": "Масляний туман на полотно замість ЗОР, коли різання профілю дає протікання.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/MM_dfc3bc4a2c11129f5eb55dc0b7e1ebec.jpg"
+    },
+    {
+     "id": "LS",
+     "name": "Лазерний покажчик лінії різу LS",
+     "desc": "Проєктує лінію різу на заготовку: швидше й точніше виставляти довжину.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LS_747bb6c178c51ebad99af38490e7f89d.jpg"
+    },
+    {
+     "id": "DR",
+     "name": "Упор довжини 500 мм DR",
+     "desc": "Масивний упор зі шкалою 500 мм для заготовок однакової довжини.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/DR260-300-330_0f0410a2e10168d02b1f661244bed9a1.jpg"
+    },
+    {
+     "id": "KDM",
+     "name": "Щітка очищення полотна KDM",
+     "desc": "Сталева щітка з приводом від шківа знімає стружку з полотна.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/kd235_793636f5647772638f1116dc286967c6.jpg"
+    },
+    {
+     "id": "CD",
+     "name": "Індикатор натягу полотна CD",
+     "desc": "Манометр для точного натягу полотна: довший ресурс і точніший різ.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/CD_b817e9b6991ee21e30d955ffcf48f0e2.jpg"
+    },
+    {
+     "id": "AUT",
+     "name": "Автоматичне опускання рами AUT",
+     "desc": "Рама сама опускається в різ із заданою швидкістю після пуску полотна. Зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/automatic_stop-start_89cd100434ee151fd25ad0284da58c12.jpg"
+    }
+   ]
+  },
+  "arg-300-plus-f": {
+   "code": "ARG-300-Plus-F",
+   "blade": {
+    "size": "3150×27×0,9",
+    "l": "3150",
+    "w": "27",
+    "t": "0,9"
+   },
+   "standard": [
+    "Упор довжини зі шкалою 500 мм",
+    "Частотний перетворювач FR (15–90 м/хв)",
+    "Система охолодження з насосом (бак ~15 л)",
+    "Гідравлічний демпфер опускання рами"
+   ],
+   "options": [
+    {
+     "id": "VP",
+     "name": "Вертикальний притиск VP",
+     "desc": "Для різання матеріалу пакетами: надійний притиск зверху.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/VP_c2455dcf81e3d8b8358121b58d18d5d8.jpg"
+    },
+    {
+     "id": "KL",
+     "name": "Лоток для заготовок KL",
+     "desc": "Відрізані заготовки скочуються в ящик, зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/KL_300_DCT_39df182fe7532e2fe39d49f3c4b8d7d0.jpg"
+    },
+    {
+     "id": "LA",
+     "name": "Галогенна лампа LA 50",
+     "desc": "Освітлення робочої зони верстата.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LA_50_02eb308c70047d216397675777e41809.jpg"
+    },
+    {
+     "id": "MM",
+     "name": "Змащення масляним туманом MM",
+     "desc": "Масляний туман на полотно замість ЗОР, коли різання профілю дає протікання.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/MM_dfc3bc4a2c11129f5eb55dc0b7e1ebec.jpg"
+    },
+    {
+     "id": "LS",
+     "name": "Лазерний покажчик лінії різу LS",
+     "desc": "Проєктує лінію різу на заготовку: швидше й точніше виставляти довжину.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LS_747bb6c178c51ebad99af38490e7f89d.jpg"
+    },
+    {
+     "id": "KDM",
+     "name": "Щітка очищення полотна KDM",
+     "desc": "Сталева щітка з приводом від шківа знімає стружку з полотна.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/kd235_793636f5647772638f1116dc286967c6.jpg"
+    },
+    {
+     "id": "CD",
+     "name": "Індикатор натягу полотна CD",
+     "desc": "Манометр для точного натягу полотна: довший ресурс і точніший різ.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/CD_b817e9b6991ee21e30d955ffcf48f0e2.jpg"
+    },
+    {
+     "id": "AUT",
+     "name": "Автоматичне опускання рами AUT",
+     "desc": "Рама сама опускається в різ із заданою швидкістю після пуску полотна. Зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/automatic_stop-start_89cd100434ee151fd25ad0284da58c12.jpg"
+    }
+   ]
+  },
+  "arg-330-f": {
+   "code": "",
+   "blade": {
+    "size": "3870×34×1,1",
+    "l": "3870",
+    "w": "34",
+    "t": "1,1"
+   },
+   "standard": [
+    "Упор довжини зі шкалою 500 мм",
+    "Частотний перетворювач FR (15–90 м/хв)",
+    "Система охолодження з насосом (бак ~35 л)",
+    "Гідравлічний демпфер опускання рами"
+   ],
+   "options": [
+    {
+     "id": "VP",
+     "name": "Вертикальний притиск VP",
+     "desc": "Для різання матеріалу пакетами: надійний притиск зверху.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/VP_c2455dcf81e3d8b8358121b58d18d5d8.jpg"
+    },
+    {
+     "id": "KL",
+     "name": "Лоток для заготовок KL",
+     "desc": "Відрізані заготовки скочуються в ящик, зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/KL_300_DCT_39df182fe7532e2fe39d49f3c4b8d7d0.jpg"
+    },
+    {
+     "id": "LA",
+     "name": "Галогенна лампа LA 50",
+     "desc": "Освітлення робочої зони верстата.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LA_50_02eb308c70047d216397675777e41809.jpg"
+    },
+    {
+     "id": "MM",
+     "name": "Змащення масляним туманом MM",
+     "desc": "Масляний туман на полотно замість ЗОР, коли різання профілю дає протікання.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/MM_dfc3bc4a2c11129f5eb55dc0b7e1ebec.jpg"
+    },
+    {
+     "id": "LS",
+     "name": "Лазерний покажчик лінії різу LS",
+     "desc": "Проєктує лінію різу на заготовку: швидше й точніше виставляти довжину.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LS_747bb6c178c51ebad99af38490e7f89d.jpg"
+    },
+    {
+     "id": "KDM",
+     "name": "Щітка очищення полотна KDM",
+     "desc": "Сталева щітка з приводом від шківа знімає стружку з полотна.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/kd235_793636f5647772638f1116dc286967c6.jpg"
+    },
+    {
+     "id": "KDE",
+     "name": "Електрична щітка очищення KDE",
+     "desc": "Кругла щітка з власним мотор-редуктором знімає стружку з полотна.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/kd_9aa6a0617091a7c08fbd2faa8f349eeb.jpg"
+    },
+    {
+     "id": "CD",
+     "name": "Індикатор натягу полотна CD",
+     "desc": "Манометр для точного натягу полотна: довший ресурс і точніший різ.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/CD_b817e9b6991ee21e30d955ffcf48f0e2.jpg"
+    },
+    {
+     "id": "AUT",
+     "name": "Автоматичне опускання рами AUT",
+     "desc": "Рама сама опускається в різ із заданою швидкістю після пуску полотна. Зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/automatic_stop-start_89cd100434ee151fd25ad0284da58c12.jpg"
+    }
+   ]
+  },
+  "arg-330-plus-f": {
+   "code": "ARG-330-Plus-F",
+   "blade": {
+    "size": "3870×34×1,1",
+    "l": "3870",
+    "w": "34",
+    "t": "1,1"
+   },
+   "standard": [
+    "Упор довжини зі шкалою 500 мм",
+    "Частотний перетворювач FR (15–90 м/хв)",
+    "Система охолодження з насосом (бак ~35 л)",
+    "Гідравлічний демпфер опускання рами"
+   ],
+   "options": [
+    {
+     "id": "VP",
+     "name": "Вертикальний притиск VP",
+     "desc": "Для різання матеріалу пакетами: надійний притиск зверху.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/VP_c2455dcf81e3d8b8358121b58d18d5d8.jpg"
+    },
+    {
+     "id": "KL",
+     "name": "Лоток для заготовок KL",
+     "desc": "Відрізані заготовки скочуються в ящик, зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/KL_300_DCT_39df182fe7532e2fe39d49f3c4b8d7d0.jpg"
+    },
+    {
+     "id": "LA",
+     "name": "Галогенна лампа LA 50",
+     "desc": "Освітлення робочої зони верстата.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LA_50_02eb308c70047d216397675777e41809.jpg"
+    },
+    {
+     "id": "MM",
+     "name": "Змащення масляним туманом MM",
+     "desc": "Масляний туман на полотно замість ЗОР, коли різання профілю дає протікання.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/MM_dfc3bc4a2c11129f5eb55dc0b7e1ebec.jpg"
+    },
+    {
+     "id": "LS",
+     "name": "Лазерний покажчик лінії різу LS",
+     "desc": "Проєктує лінію різу на заготовку: швидше й точніше виставляти довжину.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LS_747bb6c178c51ebad99af38490e7f89d.jpg"
+    },
+    {
+     "id": "KDM",
+     "name": "Щітка очищення полотна KDM",
+     "desc": "Сталева щітка з приводом від шківа знімає стружку з полотна.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/kd235_793636f5647772638f1116dc286967c6.jpg"
+    },
+    {
+     "id": "KDE",
+     "name": "Електрична щітка очищення KDE",
+     "desc": "Кругла щітка з власним мотор-редуктором знімає стружку з полотна.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/kd_9aa6a0617091a7c08fbd2faa8f349eeb.jpg"
+    },
+    {
+     "id": "CD",
+     "name": "Індикатор натягу полотна CD",
+     "desc": "Манометр для точного натягу полотна: довший ресурс і точніший різ.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/CD_b817e9b6991ee21e30d955ffcf48f0e2.jpg"
+    },
+    {
+     "id": "AUT",
+     "name": "Автоматичне опускання рами AUT",
+     "desc": "Рама сама опускається в різ із заданою швидкістю після пуску полотна. Зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/automatic_stop-start_89cd100434ee151fd25ad0284da58c12.jpg"
+    }
+   ]
+  }
+ }
+}

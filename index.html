@@ -91,6 +91,23 @@ main{padding:10px 12px 90px;display:grid;gap:10px;grid-template-columns:repeat(a
 .hrow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 .btn.wide{grid-column:1/-1;width:100%}
 .close{position:absolute;z-index:2;right:12px;margin-top:10px;background:rgba(0,0,0,.5);color:#fff;border:0;border-radius:999px;width:32px;height:32px;font-size:18px;cursor:pointer}
+.kit{border-top:1px solid var(--sep);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.kit h3{font-size:15px;margin:0}
+.kit .sub{font-size:12.5px;color:var(--hint)}
+.mini{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.mini button{flex:0 0 132px;text-align:left;background:var(--card);border:1px solid var(--sep);border-radius:10px;padding:6px;cursor:pointer;color:inherit;font:inherit}
+.mini img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:6px}
+.mini .t{font-size:12px;line-height:1.25;margin:4px 0 2px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mini .p{font-size:12.5px;font-weight:600}
+.std{margin:0;padding:0;list-style:none;font-size:13.5px}
+.std li{padding:3px 0}
+.opt{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--sep);border-radius:10px;background:var(--card);cursor:pointer}
+.opt.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.opt input{width:20px;height:20px;flex:0 0 auto;accent-color:var(--accent)}
+.opt img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:6px;flex:0 0 auto}
+.opt b{font-size:13.5px;display:block}
+.opt span{font-size:12px;color:var(--hint)}
+.linkbtn{background:none;border:0;color:var(--accent);font-size:13.5px;padding:2px 0;text-align:left;cursor:pointer}
 </style>
 </head>
 <body>
@@ -126,7 +143,8 @@ const tg = window.Telegram && Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); try { gtag('set','user_properties',{tg_platform: tg.platform || "unknown", in_telegram: tg.initData ? "yes" : "no"}); clarity('set','tg_platform', tg.platform || "unknown"); clarity('set','in_telegram', tg.initData ? "yes" : "no"); } catch(e) {} }
 
 // Журнал для «Пульсу продажів»: події йдуть у Google Таблицю через Apps Script (LOG_URL порожній = вимкнено)
-const LOG_URL = "https://script.google.com/macros/s/AKfycbyy2ThBCoJZ322OT4IHwSxYiJ3w_ss0RNm8-o8K1gsWVwGUQrBs-DeWyave21bPre2P/exec";
+const LIVE = location.hostname === "hoper1747.github.io"; // тестові копії (превʼю) не пишуть події в аналітику
+const LOG_URL = !LIVE ? "" : "https://script.google.com/macros/s/AKfycbyy2ThBCoJZ322OT4IHwSxYiJ3w_ss0RNm8-o8K1gsWVwGUQrBs-DeWyave21bPre2P/exec";
 const SID = Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
 const SRC = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get("src") || (tg && tg.initData ? "menu" : "web");
 let LQ = [], LT = 0;
@@ -137,7 +155,7 @@ function logEv(name, p){ if (!LOG_URL) return; p = p || {}; const it = (p.items|
     uid: who ? String(u.id||"") : "", un: who ? [u.first_name,u.last_name].filter(Boolean).join(" ") : "", uu: who && u.username ? "@"+u.username : ""});
   clearTimeout(LT); if (name === "generate_lead") logFlush(); else LT = setTimeout(logFlush, 4000); }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") logFlush(); });
-function track(name, params){ try { gtag('event', name, params || {}); } catch(e) {} try { clarity('event', name); } catch(e) {} try { logEv(name, params); } catch(e) {} }
+function track(name, params){ if (!LIVE) return; try { gtag('event', name, params || {}); } catch(e) {} try { clarity('event', name); } catch(e) {} try { logEv(name, params); } catch(e) {} }
 logEv("open", {});
 const itemP = it => ({items:[{item_id: it.code || it.id, item_name: it.title, item_category: it.category, item_brand: (it.f||{})["Бренд"]||"", price: it.price || 0}], currency:"UAH", value: it.price || 0, avail: it.avail || ""});
 let FAV = new Set();
@@ -273,10 +291,57 @@ function renderList(){
 }
 function render(){ renderTabs(); renderCats(); renderAv(); renderFacets(); renderList(); }
 
+// Комплектація та розхідники (поки серія Pilous ARG): kits/<file>.json, ключ — slug із PARTS
+const KITFILE = {"arg-":"pilous-arg"};
+let KITS = {};
+function kitFor(slug, cb){
+  const f = Object.keys(KITFILE).find(k => slug.startsWith(k)); if (!f) return;
+  const n = KITFILE[f];
+  if (KITS[n]) return cb(KITS[n].models[slug], KITS[n]);
+  fetch("kits/"+n+".json?"+Date.now()).then(r=>r.json()).then(d=>{ KITS[n]=d; cb(d.models[slug], d); }).catch(()=>{});
+}
+function miniList(items){
+  return el("div",{class:"mini"}, ...items.map(x => el("button",{onclick:()=>{track("open_consumable",{item_id:x.code||x.id}); openItem(x); $("#panel").scrollTop=0;}},
+    el("img",{src:x.img,alt:"",loading:"lazy"}), el("div",{class:"t"},x.title), el("div",{class:"p"}, x.price!=null?fmt(x.price):"Ціна за запитом"))));
+}
+function renderKit(box, it, slug, k, sel, upd){
+  const b = k.blade, F = x => x.f || {};
+  const blades = DATA.filter(x => F(x)["Довжина, мм"]===b.l && F(x)["Ширина, мм"]===b.w && F(x)["Товщина, мм"]===b.t).sort((a,c)=>(a.price||1e9)-(c.price||1e9));
+  const cool = DATA.filter(x => x.category === KITS["pilous-arg"].coolant_cat);
+  box.append(el("div",{class:"kit"},
+    el("h3",{},"🧰 Рекомендовані розхідники"),
+    el("div",{class:"sub"},`Стрічкове полотно ${b.size} мм`+(blades.length?` · ${blades.length} варіантів`:"")),
+    blades.length ? miniList(blades) : el("div",{class:"sub"},"Полотна цього розміру виготовимо під замовлення, напишіть менеджеру."),
+    cool.length ? el("div",{class:"sub"},"Охолоджувальна рідина (ЗОР)") : null,
+    cool.length ? miniList(cool) : null,
+    el("button",{class:"linkbtn",onclick:()=>{track("open_parts",{item_id:it.code,from:"kit"}); location.href="parts.html?m="+slug;}},"🔧 Гідравлічна олія HV 46 і зношувані деталі → у схемах запчастин")
+  ));
+  const opts = el("div",{class:"kit"},
+    el("h3",{},"⚙️ Комплектація"),
+    el("div",{class:"sub"},"Стандартно входить:"),
+    el("ul",{class:"std"}, ...k.standard.map(t=>el("li",{},"✓ "+t))),
+    el("div",{class:"sub"},"Додаткові опції: позначте потрібні, і менеджер порахує вартість вашої комплектації."));
+  for (const o of k.options) {
+    const cb = el("input",{type:"checkbox"});
+    const row = el("label",{class:"opt"}, cb, el("img",{src:o.img,alt:"",loading:"lazy"}), el("div",{}, el("b",{},o.name), el("span",{},o.desc)));
+    cb.addEventListener("change", () => { cb.checked ? sel.add(o.name) : sel.delete(o.name); row.classList.toggle("on", cb.checked); if (cb.checked) track("select_option",{item_id:it.code, option:o.id}); upd(); });
+    opts.append(row);
+  }
+  box.append(opts);
+}
 function openItem(it){
   track("view_item", itemP(it));
   const p = $("#panel"); p.textContent = "";
   const isPost = /^https:\/\/t\.me\//.test(it.url);
+  const sel = new Set(), kitBox = el("div",{});
+  const mainLabel = () => sel.size ? `💬 Запитати ціну з опціями (${sel.size})` : (it.price==null ? "💬 Дізнатися ціну" : "💬 Замовити / запитати");
+  const mainBtn = el("button",{class:"btn pri",onclick:()=>{
+    const ops = [...sel];
+    track("generate_lead", Object.assign(itemP(it),{lead_source: ops.length?"item_kit":"item", list: ops.join("; ").slice(0,1500)}));
+    openUrl(`https://t.me/${MANAGER}?text=`+encodeURIComponent(`Добрий день! Цікавить ${it.title}${it.code?" (арт. "+it.code+")":""}${it.price!=null?", ціна "+fmt(it.price):""}. ${it.url}`+(ops.length?`\n\nДодаткова комплектація:\n`+ops.map(o=>"• "+o).join("\n")+`\n\nПорахуйте, будь ласка, вартість із цими опціями.`:"")));
+  }}, mainLabel());
+  const upd = () => { mainBtn.textContent = mainLabel(); };
+  if (PARTS[it.code]) kitFor(PARTS[it.code], k => { if (k) renderKit(kitBox, it, PARTS[it.code], k, sel, upd); });
   p.append(
     el("button",{class:"close",onclick:closeItem,"aria-label":"Закрити"},"✕"),
     el("div",{class:"gal"}, ...((it.gallery && it.gallery.length ? it.gallery : [it.img]).map(u => el("div",{class:"ph"}, el("img",{src:u,alt:""}))))),
@@ -287,8 +352,9 @@ function openItem(it){
       availNode(it), priceNode(it),
       it.price != null ? el("div",{class:"meta"},"Ціна з ПДВ. Доставка по Україні «Новою поштою».") : null,
       (it.specs && it.specs.length) ? el("table",{class:"specs"}, ...it.specs.map(r => Array.isArray(r) ? el("tr",{}, el("th",{},r[0]), el("td",{},r[1])) : el("tr",{}, el("td",{colspan:"2"},r)))) : null,
+      kitBox,
       el("div",{class:"btns"},
-        el("button",{class:"btn pri",onclick:()=>(track("generate_lead", Object.assign(itemP(it),{lead_source:"item"})), openUrl(`https://t.me/${MANAGER}?text=`+encodeURIComponent(`Добрий день! Цікавить ${it.title}${it.code?" (арт. "+it.code+")":""}${it.price!=null?", ціна "+fmt(it.price):""}. ${it.url}`)))}, it.price==null ? "💬 Дізнатися ціну" : "💬 Замовити / запитати"),
+        mainBtn,
         PARTS[it.code] ? el("button",{class:"btn sec",onclick:()=>{track("open_parts",{item_id:it.code}); location.href="parts.html?m="+PARTS[it.code];}}, "🔧 Запчастини та схеми") : null,
         el("button",{class:"btn sec",onclick:()=>{track(isPost?"open_channel_post":"open_site",{item_id:it.code||it.id}); openUrl(it.url);}}, isPost ? "📢 Пост у каналі" : "🌐 Детальніше на сайті"),
         el("a",{class:"btn sec",href:"tel:"+PHONE,onclick:()=>track("click_phone",{item_id:it.code||it.id})}, "📞 "+PHONE.replace(/(\+38)(\d{3})(\d{3})(\d{2})(\d{2})/,"$1 $2 $3 $4 $5"))

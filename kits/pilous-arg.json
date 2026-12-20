@@ -1,5 +1,5 @@
 {
- "source": "Посібник Pilous ARG і pilous.cz (розділ Accessories)",
+ "source": "Посібники Pilous (ARG, ARG CF-NC automat, Dynamic) і pilous.cz (розділ Accessories)",
  "coolant_cat": "ЗОР і МХР",
  "models": {
   "arg-200-plus": {
@@ -725,6 +725,597 @@
      "name": "Автоматичне опускання рами AUT",
      "desc": "Рама сама опускається в різ із заданою швидкістю після пуску полотна. Зручно для серій.",
      "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/automatic_stop-start_89cd100434ee151fd25ad0284da58c12.jpg"
+    }
+   ]
+  },
+  "arg-260-cf-nc": {
+   "code": "ARG 260 CF-NC automat",
+   "blade": {
+    "size": "2880×27×0,9",
+    "l": "2880",
+    "w": "27",
+    "t": "0,9"
+   },
+   "standard": [
+    "Частотний перетворювач FR (15–90 м/хв)",
+    "Пістолет для змивання стружки",
+    "Система охолодження з насосом",
+    "Гідравлічна станція"
+   ],
+   "options": [
+    {
+     "id": "HVPNC",
+     "name": "Гідравлічний вертикальний притиск HVP NC",
+     "desc": "Для різання пакетами: гідравлічний притиск зверху, керується з пульта.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/HVPnc_9c6021b65c15b21845a01f36e43fe842.jpg"
+    },
+    {
+     "id": "KL",
+     "name": "Лоток для заготовок KL",
+     "desc": "Відрізані заготовки скочуються в ящик, зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/KL_300_DCT_39df182fe7532e2fe39d49f3c4b8d7d0.jpg"
+    },
+    {
+     "id": "LA",
+     "name": "Галогенна лампа LA 50",
+     "desc": "Освітлення робочої зони верстата.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LA_50_02eb308c70047d216397675777e41809.jpg"
+    },
+    {
+     "id": "MM",
+     "name": "Змащення масляним туманом MM",
+     "desc": "Масляний туман на полотно замість ЗОР, коли різання профілю дає протікання.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/MM_dfc3bc4a2c11129f5eb55dc0b7e1ebec.jpg"
+    },
+    {
+     "id": "LS",
+     "name": "Лазерний покажчик лінії різу LS",
+     "desc": "Проєктує лінію різу на заготовку.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LS_747bb6c178c51ebad99af38490e7f89d.jpg"
+    },
+    {
+     "id": "KDM",
+     "name": "Щітка очищення полотна KDM",
+     "desc": "Сталева щітка з приводом від шківа знімає стружку з полотна.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/kd235_793636f5647772638f1116dc286967c6.jpg"
+    },
+    {
+     "id": "SD",
+     "name": "Шнековий транспортер стружки SD",
+     "desc": "Автоматично виводить стружку з верстата в ящик.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/SDsnek_31a9a200458fe5500c896cc664bde4e2.jpg"
+    },
+    {
+     "id": "CD",
+     "name": "Індикатор натягу полотна CD",
+     "desc": "Манометр для точного натягу полотна: довший ресурс і точніший різ.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/CD_b817e9b6991ee21e30d955ffcf48f0e2.jpg"
+    },
+    {
+     "id": "SDB",
+     "name": "Ящик для стружки SDB",
+     "desc": "Місткий ящик під транспортер стружки.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/SDBnew_66243e13463a24187953f7471b3de2e7.jpg"
+    },
+    {
+     "id": "ST",
+     "name": "Сепаратор стружки ST",
+     "desc": "Відділяє ЗОР від стружки і повертає її в бак.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/separator_b3f53453094cc33504b1911c37493361.jpg"
+    },
+    {
+     "id": "STM",
+     "name": "Магнітний сепаратор стружки STM",
+     "desc": "Магнітом відбирає дрібну стружку з ЗОР, рідина довше служить.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/separator-magnet_14c9dd24a45f4696c8a30031a65bdd78.jpg"
+    }
+   ]
+  },
+  "arg-300-cf-nc": {
+   "code": "ARG 300 CF-NC",
+   "blade": {
+    "size": "3150×27×0,9",
+    "l": "3150",
+    "w": "27",
+    "t": "0,9"
+   },
+   "standard": [
+    "Частотний перетворювач FR (15–90 м/хв)",
+    "Пістолет для змивання стружки",
+    "Система охолодження з насосом",
+    "Гідравлічна станція"
+   ],
+   "options": [
+    {
+     "id": "HVPNC",
+     "name": "Гідравлічний вертикальний притиск HVP NC",
+     "desc": "Для різання пакетами: гідравлічний притиск зверху, керується з пульта.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/HVPnc_9c6021b65c15b21845a01f36e43fe842.jpg"
+    },
+    {
+     "id": "KL",
+     "name": "Лоток для заготовок KL",
+     "desc": "Відрізані заготовки скочуються в ящик, зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/KL_300_DCT_39df182fe7532e2fe39d49f3c4b8d7d0.jpg"
+    },
+    {
+     "id": "LA",
+     "name": "Галогенна лампа LA 50",
+     "desc": "Освітлення робочої зони верстата.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LA_50_02eb308c70047d216397675777e41809.jpg"
+    },
+    {
+     "id": "MM",
+     "name": "Змащення масляним туманом MM",
+     "desc": "Масляний туман на полотно замість ЗОР, коли різання профілю дає протікання.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/MM_dfc3bc4a2c11129f5eb55dc0b7e1ebec.jpg"
+    },
+    {
+     "id": "LS",
+     "name": "Лазерний покажчик лінії різу LS",
+     "desc": "Проєктує лінію різу на заготовку.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LS_747bb6c178c51ebad99af38490e7f89d.jpg"
+    },
+    {
+     "id": "SD",
+     "name": "Шнековий транспортер стружки SD",
+     "desc": "Автоматично виводить стружку з верстата в ящик.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/SDsnek_31a9a200458fe5500c896cc664bde4e2.jpg"
+    },
+    {
+     "id": "CD",
+     "name": "Індикатор натягу полотна CD",
+     "desc": "Манометр для точного натягу полотна: довший ресурс і точніший різ.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/CD_b817e9b6991ee21e30d955ffcf48f0e2.jpg"
+    },
+    {
+     "id": "SDB",
+     "name": "Ящик для стружки SDB",
+     "desc": "Місткий ящик під транспортер стружки.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/SDBnew_66243e13463a24187953f7471b3de2e7.jpg"
+    },
+    {
+     "id": "ST",
+     "name": "Сепаратор стружки ST",
+     "desc": "Відділяє ЗОР від стружки і повертає її в бак.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/separator_b3f53453094cc33504b1911c37493361.jpg"
+    },
+    {
+     "id": "STM",
+     "name": "Магнітний сепаратор стружки STM",
+     "desc": "Магнітом відбирає дрібну стружку з ЗОР, рідина довше служить.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/separator-magnet_14c9dd24a45f4696c8a30031a65bdd78.jpg"
+    }
+   ]
+  },
+  "arg-300-dct-cf-nc": {
+   "code": "ARG-300-DCT-CF-NC-AUTOMAT",
+   "blade": {
+    "size": "3150×27×0,9",
+    "l": "3150",
+    "w": "27",
+    "t": "0,9"
+   },
+   "standard": [
+    "Частотний перетворювач FR (15–90 м/хв)",
+    "Лоток для заготовок",
+    "Пістолет для змивання стружки",
+    "LED-освітлення",
+    "Система охолодження з насосом",
+    "Гідравлічна станція"
+   ],
+   "options": [
+    {
+     "id": "HVPNC",
+     "name": "Гідравлічний вертикальний притиск HVP NC",
+     "desc": "Для різання пакетами: гідравлічний притиск зверху, керується з пульта.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/HVPnc_9c6021b65c15b21845a01f36e43fe842.jpg"
+    },
+    {
+     "id": "MM",
+     "name": "Змащення масляним туманом MM",
+     "desc": "Масляний туман на полотно замість ЗОР, коли різання профілю дає протікання.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/MM_dfc3bc4a2c11129f5eb55dc0b7e1ebec.jpg"
+    },
+    {
+     "id": "LS",
+     "name": "Лазерний покажчик лінії різу LS",
+     "desc": "Проєктує лінію різу на заготовку.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LS_747bb6c178c51ebad99af38490e7f89d.jpg"
+    },
+    {
+     "id": "SD",
+     "name": "Шнековий транспортер стружки SD",
+     "desc": "Автоматично виводить стружку з верстата в ящик.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/SDsnek_31a9a200458fe5500c896cc664bde4e2.jpg"
+    },
+    {
+     "id": "CD",
+     "name": "Індикатор натягу полотна CD",
+     "desc": "Манометр для точного натягу полотна: довший ресурс і точніший різ.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/CD_b817e9b6991ee21e30d955ffcf48f0e2.jpg"
+    },
+    {
+     "id": "SDB",
+     "name": "Ящик для стружки SDB",
+     "desc": "Місткий ящик під транспортер стружки.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/SDBnew_66243e13463a24187953f7471b3de2e7.jpg"
+    },
+    {
+     "id": "ST",
+     "name": "Сепаратор стружки ST",
+     "desc": "Відділяє ЗОР від стружки і повертає її в бак.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/separator_b3f53453094cc33504b1911c37493361.jpg"
+    },
+    {
+     "id": "STM",
+     "name": "Магнітний сепаратор стружки STM",
+     "desc": "Магнітом відбирає дрібну стружку з ЗОР, рідина довше служить.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/separator-magnet_14c9dd24a45f4696c8a30031a65bdd78.jpg"
+    }
+   ]
+  },
+  "arg-330-cf-nc": {
+   "code": "ARG 330 CF-NC automat",
+   "blade": {
+    "size": "3870×34×1,1",
+    "l": "3870",
+    "w": "34",
+    "t": "1,1"
+   },
+   "standard": [
+    "Частотний перетворювач FR (15–90 м/хв)",
+    "Лоток для заготовок",
+    "Пістолет для змивання стружки",
+    "Система охолодження з насосом",
+    "Гідравлічна станція"
+   ],
+   "options": [
+    {
+     "id": "HVPNC",
+     "name": "Гідравлічний вертикальний притиск HVP NC",
+     "desc": "Для різання пакетами: гідравлічний притиск зверху, керується з пульта.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/HVPnc_9c6021b65c15b21845a01f36e43fe842.jpg"
+    },
+    {
+     "id": "LA",
+     "name": "Галогенна лампа LA 50",
+     "desc": "Освітлення робочої зони верстата.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LA_50_02eb308c70047d216397675777e41809.jpg"
+    },
+    {
+     "id": "MM",
+     "name": "Змащення масляним туманом MM",
+     "desc": "Масляний туман на полотно замість ЗОР, коли різання профілю дає протікання.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/MM_dfc3bc4a2c11129f5eb55dc0b7e1ebec.jpg"
+    },
+    {
+     "id": "LS",
+     "name": "Лазерний покажчик лінії різу LS",
+     "desc": "Проєктує лінію різу на заготовку.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LS_747bb6c178c51ebad99af38490e7f89d.jpg"
+    },
+    {
+     "id": "KDM",
+     "name": "Щітка очищення полотна KDM",
+     "desc": "Сталева щітка з приводом від шківа знімає стружку з полотна.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/kd235_793636f5647772638f1116dc286967c6.jpg"
+    },
+    {
+     "id": "KDE",
+     "name": "Електрична щітка очищення KDE",
+     "desc": "Кругла щітка з власним мотор-редуктором знімає стружку з полотна.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/kd_9aa6a0617091a7c08fbd2faa8f349eeb.jpg"
+    },
+    {
+     "id": "AG",
+     "name": "Регулювання тиску різання AG",
+     "desc": "Точне налаштування сили подачі рами для важких і тонкостінних матеріалів.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/AG400plus_93d719d81eb376b8d23c4fed087f20dc.jpg"
+    },
+    {
+     "id": "SD",
+     "name": "Шнековий транспортер стружки SD",
+     "desc": "Автоматично виводить стружку з верстата в ящик.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/SDsnek_31a9a200458fe5500c896cc664bde4e2.jpg"
+    },
+    {
+     "id": "CD",
+     "name": "Індикатор натягу полотна CD",
+     "desc": "Манометр для точного натягу полотна: довший ресурс і точніший різ.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/CD_b817e9b6991ee21e30d955ffcf48f0e2.jpg"
+    },
+    {
+     "id": "SDB",
+     "name": "Ящик для стружки SDB",
+     "desc": "Місткий ящик під транспортер стружки.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/SDBnew_66243e13463a24187953f7471b3de2e7.jpg"
+    },
+    {
+     "id": "ST",
+     "name": "Сепаратор стружки ST",
+     "desc": "Відділяє ЗОР від стружки і повертає її в бак.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/separator_b3f53453094cc33504b1911c37493361.jpg"
+    },
+    {
+     "id": "STM",
+     "name": "Магнітний сепаратор стружки STM",
+     "desc": "Магнітом відбирає дрібну стружку з ЗОР, рідина довше служить.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/separator-magnet_14c9dd24a45f4696c8a30031a65bdd78.jpg"
+    }
+   ]
+  },
+  "arg-330-dc-cf-nc": {
+   "code": "ARG-330-DC-CF-NC-AUTOMAT",
+   "blade": {
+    "size": "3870×34×1,1",
+    "l": "3870",
+    "w": "34",
+    "t": "1,1"
+   },
+   "standard": [
+    "Частотний перетворювач FR (15–90 м/хв)",
+    "Лоток для заготовок",
+    "Шнековий транспортер стружки",
+    "Пістолет для змивання стружки",
+    "LED-освітлення",
+    "Система охолодження з насосом",
+    "Гідравлічна станція"
+   ],
+   "options": [
+    {
+     "id": "HVPNC",
+     "name": "Гідравлічний вертикальний притиск HVP NC",
+     "desc": "Для різання пакетами: гідравлічний притиск зверху, керується з пульта.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/HVPnc_9c6021b65c15b21845a01f36e43fe842.jpg"
+    },
+    {
+     "id": "MM",
+     "name": "Змащення масляним туманом MM",
+     "desc": "Масляний туман на полотно замість ЗОР, коли різання профілю дає протікання.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/MM_dfc3bc4a2c11129f5eb55dc0b7e1ebec.jpg"
+    },
+    {
+     "id": "LS",
+     "name": "Лазерний покажчик лінії різу LS",
+     "desc": "Проєктує лінію різу на заготовку.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LS_747bb6c178c51ebad99af38490e7f89d.jpg"
+    },
+    {
+     "id": "KDM",
+     "name": "Щітка очищення полотна KDM",
+     "desc": "Сталева щітка з приводом від шківа знімає стружку з полотна.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/kd235_793636f5647772638f1116dc286967c6.jpg"
+    },
+    {
+     "id": "KDE",
+     "name": "Електрична щітка очищення KDE",
+     "desc": "Кругла щітка з власним мотор-редуктором знімає стружку з полотна.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/kd_9aa6a0617091a7c08fbd2faa8f349eeb.jpg"
+    },
+    {
+     "id": "AG",
+     "name": "Регулювання тиску різання AG",
+     "desc": "Точне налаштування сили подачі рами для важких і тонкостінних матеріалів.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/AG_f4be2db37cd85285240152aed47ea8ac.jpg"
+    },
+    {
+     "id": "CD",
+     "name": "Індикатор натягу полотна CD",
+     "desc": "Манометр для точного натягу полотна: довший ресурс і точніший різ.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/CD_b817e9b6991ee21e30d955ffcf48f0e2.jpg"
+    },
+    {
+     "id": "EK",
+     "name": "Електричний відкидний лоток EK",
+     "desc": "Автоматично відводить відрізані заготовки.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/EK_edc0e997c73c82c90d00dbbaa27db47f.jpg"
+    },
+    {
+     "id": "M2",
+     "name": "Сигнальна лампа M2",
+     "desc": "Світловий сигнал стану верстата: робота, завершення, аварія.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/M2_e10e8320ec199d737e22a85a96fff904.jpg"
+    },
+    {
+     "id": "SDB",
+     "name": "Ящик для стружки SDB",
+     "desc": "Місткий ящик під транспортер стружки.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/SDBnew_66243e13463a24187953f7471b3de2e7.jpg"
+    },
+    {
+     "id": "STM",
+     "name": "Магнітний сепаратор стружки STM",
+     "desc": "Магнітом відбирає дрібну стружку з ЗОР, рідина довше служить.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/separator-magnet_14c9dd24a45f4696c8a30031a65bdd78.jpg"
+    }
+   ]
+  },
+  "dynamic-2-6": {
+   "code": "Dynamic 2.6",
+   "blade": {
+    "size": "2880×27×0,9",
+    "l": "2880",
+    "w": "27",
+    "t": "0,9"
+   },
+   "standard": [
+    "Частотний перетворювач FR (15–90 м/хв)",
+    "Система охолодження з насосом (бак ~35 л)",
+    "Гідравлічна станція (олія ~26 л)"
+   ],
+   "options": [
+    {
+     "id": "HVPNC",
+     "name": "Гідравлічний вертикальний притиск HVP NC",
+     "desc": "Для різання пакетами: гідравлічний притиск зверху, керується з пульта.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/HVPnc_9c6021b65c15b21845a01f36e43fe842.jpg"
+    },
+    {
+     "id": "KL",
+     "name": "Лоток для заготовок KL",
+     "desc": "Відрізані заготовки скочуються в ящик, зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/KL_300_DCT_39df182fe7532e2fe39d49f3c4b8d7d0.jpg"
+    },
+    {
+     "id": "LA",
+     "name": "Галогенна лампа LA 50",
+     "desc": "Освітлення робочої зони верстата.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LA_50_02eb308c70047d216397675777e41809.jpg"
+    },
+    {
+     "id": "MM",
+     "name": "Змащення масляним туманом MM",
+     "desc": "Масляний туман на полотно замість ЗОР, коли різання профілю дає протікання.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/MM_dfc3bc4a2c11129f5eb55dc0b7e1ebec.jpg"
+    },
+    {
+     "id": "LS",
+     "name": "Лазерний покажчик лінії різу LS",
+     "desc": "Проєктує лінію різу на заготовку.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LS_747bb6c178c51ebad99af38490e7f89d.jpg"
+    },
+    {
+     "id": "KDM",
+     "name": "Щітка очищення полотна KDM",
+     "desc": "Сталева щітка з приводом від шківа знімає стружку з полотна.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/kd235_793636f5647772638f1116dc286967c6.jpg"
+    },
+    {
+     "id": "AG",
+     "name": "Регулювання тиску різання AG",
+     "desc": "Точне налаштування сили подачі рами для важких і тонкостінних матеріалів.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/AG400plus_93d719d81eb376b8d23c4fed087f20dc.jpg"
+    },
+    {
+     "id": "SD",
+     "name": "Шнековий транспортер стружки SD",
+     "desc": "Автоматично виводить стружку з верстата в ящик.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/SDsnek_31a9a200458fe5500c896cc664bde4e2.jpg"
+    },
+    {
+     "id": "CD",
+     "name": "Індикатор натягу полотна CD",
+     "desc": "Манометр для точного натягу полотна: довший ресурс і точніший різ.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/CD_b817e9b6991ee21e30d955ffcf48f0e2.jpg"
+    },
+    {
+     "id": "OPL",
+     "name": "Пістолет для змивання стружки OPL",
+     "desc": "Змиває стружку охолоджувальною рідиною.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/OPL_97469c5eda3eda2b996cfa18dc732d7f.jpg"
+    },
+    {
+     "id": "SDB",
+     "name": "Ящик для стружки SDB",
+     "desc": "Місткий ящик під транспортер стружки.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/SDBnew_66243e13463a24187953f7471b3de2e7.jpg"
+    },
+    {
+     "id": "ST",
+     "name": "Сепаратор стружки ST",
+     "desc": "Відділяє ЗОР від стружки і повертає її в бак.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/separator_b3f53453094cc33504b1911c37493361.jpg"
+    },
+    {
+     "id": "STM",
+     "name": "Магнітний сепаратор стружки STM",
+     "desc": "Магнітом відбирає дрібну стружку з ЗОР, рідина довше служить.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/separator-magnet_14c9dd24a45f4696c8a30031a65bdd78.jpg"
+    }
+   ]
+  },
+  "dynamic-3-0": {
+   "code": "Dynamic 3.0",
+   "blade": {
+    "size": "3150×27×0,9",
+    "l": "3150",
+    "w": "27",
+    "t": "0,9"
+   },
+   "standard": [
+    "Частотний перетворювач FR (15–90 м/хв)",
+    "Система охолодження з насосом (бак ~35 л)",
+    "Гідравлічна станція (олія ~26 л)"
+   ],
+   "options": [
+    {
+     "id": "HVPNC",
+     "name": "Гідравлічний вертикальний притиск HVP NC",
+     "desc": "Для різання пакетами: гідравлічний притиск зверху, керується з пульта.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/HVPnc_9c6021b65c15b21845a01f36e43fe842.jpg"
+    },
+    {
+     "id": "KL",
+     "name": "Лоток для заготовок KL",
+     "desc": "Відрізані заготовки скочуються в ящик, зручно для серій.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/KL_300_DCT_39df182fe7532e2fe39d49f3c4b8d7d0.jpg"
+    },
+    {
+     "id": "LA",
+     "name": "Галогенна лампа LA 50",
+     "desc": "Освітлення робочої зони верстата.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LA_50_02eb308c70047d216397675777e41809.jpg"
+    },
+    {
+     "id": "MM",
+     "name": "Змащення масляним туманом MM",
+     "desc": "Масляний туман на полотно замість ЗОР, коли різання профілю дає протікання.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/MM_dfc3bc4a2c11129f5eb55dc0b7e1ebec.jpg"
+    },
+    {
+     "id": "LS",
+     "name": "Лазерний покажчик лінії різу LS",
+     "desc": "Проєктує лінію різу на заготовку.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/LS_747bb6c178c51ebad99af38490e7f89d.jpg"
+    },
+    {
+     "id": "KDM",
+     "name": "Щітка очищення полотна KDM",
+     "desc": "Сталева щітка з приводом від шківа знімає стружку з полотна.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/kd235_793636f5647772638f1116dc286967c6.jpg"
+    },
+    {
+     "id": "AG",
+     "name": "Регулювання тиску різання AG",
+     "desc": "Точне налаштування сили подачі рами для важких і тонкостінних матеріалів.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/AG400plus_93d719d81eb376b8d23c4fed087f20dc.jpg"
+    },
+    {
+     "id": "SD",
+     "name": "Шнековий транспортер стружки SD",
+     "desc": "Автоматично виводить стружку з верстата в ящик.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/SDsnek_31a9a200458fe5500c896cc664bde4e2.jpg"
+    },
+    {
+     "id": "CD",
+     "name": "Індикатор натягу полотна CD",
+     "desc": "Манометр для точного натягу полотна: довший ресурс і точніший різ.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/CD_b817e9b6991ee21e30d955ffcf48f0e2.jpg"
+    },
+    {
+     "id": "OPL",
+     "name": "Пістолет для змивання стружки OPL",
+     "desc": "Змиває стружку охолоджувальною рідиною.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/OPL_97469c5eda3eda2b996cfa18dc732d7f.jpg"
+    },
+    {
+     "id": "SDB",
+     "name": "Ящик для стружки SDB",
+     "desc": "Місткий ящик під транспортер стружки.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/SDBnew_66243e13463a24187953f7471b3de2e7.jpg"
+    },
+    {
+     "id": "ST",
+     "name": "Сепаратор стружки ST",
+     "desc": "Відділяє ЗОР від стружки і повертає її в бак.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/separator_b3f53453094cc33504b1911c37493361.jpg"
+    },
+    {
+     "id": "STM",
+     "name": "Магнітний сепаратор стружки STM",
+     "desc": "Магнітом відбирає дрібну стружку з ЗОР, рідина довше служить.",
+     "img": "https://www.pilous.cz/uploads/fe_catalog_accessories/separator-magnet_14c9dd24a45f4696c8a30031a65bdd78.jpg"
     }
    ]
   }

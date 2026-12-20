@@ -1,5 +1,98 @@
-{"categories":[
- {"id":"band-saws","name":"Стрічкопильні верстати","machines":[
-  {"slug":"arg-260-plus-e","brand":"Pilous","model":"ARG 260 plus E","title":"Стрічкопильний верстат Pilous ARG 260 plus E","img":"img/p/sbd2416a430.jpg","code":"ARG-260-Plus-E"}
- ]}
-]}
+{
+ "categories": [
+  {
+   "id": "band-saws",
+   "name": "Стрічкопильні верстати",
+   "machines": [
+    {
+     "slug": "arg-200-plus",
+     "brand": "Pilous",
+     "model": "ARG 200 plus",
+     "title": "Стрічкопильний верстат Pilous ARG 200 plus",
+     "img": "img/p/s6e7cd0b5ad.jpg",
+     "code": "ARG-200-PLUS"
+    },
+    {
+     "slug": "arg-235",
+     "brand": "Pilous",
+     "model": "ARG 235",
+     "title": "Стрічкопильний верстат Pilous ARG 235",
+     "img": "img/p/scc6cdf1101.jpg",
+     "code": "ARG-235"
+    },
+    {
+     "slug": "arg-235-plus",
+     "brand": "Pilous",
+     "model": "ARG 235 plus",
+     "title": "Стрічкопильний верстат Pilous ARG 235 plus",
+     "img": "img/p/s1a3b27fc41.jpg",
+     "code": "ARG-235-Plus"
+    },
+    {
+     "slug": "arg-260",
+     "brand": "Pilous",
+     "model": "ARG 260",
+     "title": "Стрічкопильний верстат Pilous ARG 260",
+     "img": "img/p/sd2471e8be1.jpg",
+     "code": "ARG-260"
+    },
+    {
+     "slug": "arg-260-plus-e",
+     "brand": "Pilous",
+     "model": "ARG 260 plus E",
+     "title": "Стрічкопильний верстат Pilous ARG 260 plus E",
+     "img": "img/p/sbd2416a430.jpg",
+     "code": "ARG-260-Plus-E"
+    },
+    {
+     "slug": "arg-260-plus",
+     "brand": "Pilous",
+     "model": "ARG 260 plus",
+     "title": "Стрічкопильний верстат Pilous ARG 260 plus",
+     "img": "img/p/sed94f41139.jpg",
+     "code": "ARG-260-Plus"
+    },
+    {
+     "slug": "arg-300-f",
+     "brand": "Pilous",
+     "model": "ARG 300 F",
+     "title": "Стрічкопильний верстат Pilous ARG 300 F",
+     "img": "img/p/s4a7d79b144.jpg",
+     "code": "ARG-300-F"
+    },
+    {
+     "slug": "arg-300-plus-e",
+     "brand": "Pilous",
+     "model": "ARG 300 plus E",
+     "title": "Стрічкопильний верстат Pilous ARG 300 plus E",
+     "img": "parts/img/pilous-arg/p37.jpg",
+     "code": ""
+    },
+    {
+     "slug": "arg-300-plus-f",
+     "brand": "Pilous",
+     "model": "ARG 300 plus F",
+     "title": "Стрічкопильний верстат Pilous ARG 300 plus F",
+     "img": "img/p/s3cb1319bc1.jpg",
+     "code": "ARG-300-Plus-F"
+    },
+    {
+     "slug": "arg-330-f",
+     "brand": "Pilous",
+     "model": "ARG 330 F",
+     "title": "Стрічкопильний верстат Pilous ARG 330 F",
+     "img": "parts/img/pilous-arg/p38.jpg",
+     "code": ""
+    },
+    {
+     "slug": "arg-330-plus-f",
+     "brand": "Pilous",
+     "model": "ARG 330 plus F",
+     "title": "Стрічкопильний верстат Pilous ARG 330 plus F",
+     "img": "img/p/s6ed7b5a18b.jpg",
+     "code": "ARG-330-Plus-F"
+    }
+   ]
+  }
+ ]
+}

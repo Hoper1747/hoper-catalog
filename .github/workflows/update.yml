@@ -15,10 +15,21 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pillow
+      - run: cp data.json /tmp/prev.json
       - run: python scripts/update.py
+      - name: Зміни для добірки
+        id: changes
+        run: python scripts/changes.py /tmp/prev.json data.json
       - name: Commit
         run: |
           git config user.name "catalog-bot"
           git config user.email "catalog-bot@users.noreply.github.com"
           git add -A
           git diff --cached --quiet || (git commit -m "Автооновлення каталогу $(date +%F)" && git push)
+      - name: Чернетка добірки в Telegram
+        if: steps.changes.outputs.draft != '' && vars.APPS_URL != ''
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          DIGEST_KEY: ${{ secrets.DIGEST_KEY }}
+          APPS_URL: ${{ vars.APPS_URL }}
+        run: python scripts/notify.py ${{ steps.changes.outputs.draft }}

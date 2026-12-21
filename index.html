@@ -146,7 +146,9 @@ if (tg) { tg.ready(); tg.expand(); try { gtag('set','user_properties',{tg_platfo
 const LIVE = location.hostname === "hoper1747.github.io"; // тестові копії (превʼю) не пишуть події в аналітику
 const LOG_URL = !LIVE ? "" : "https://script.google.com/macros/s/AKfycbyy2ThBCoJZ322OT4IHwSxYiJ3w_ss0RNm8-o8K1gsWVwGUQrBs-DeWyave21bPre2P/exec";
 const SID = Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
-const SRC = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get("src") || (tg && tg.initData ? "menu" : "web");
+const SP = ((tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get("src") || "").split("-");
+const SRC = SP[0] || (tg && tg.initData ? "menu" : "web");
+const OPEN_ID = SP[1] || "";
 let LQ = [], LT = 0;
 function logFlush(){ if (!LOG_URL || !LQ.length) return; const b = JSON.stringify(LQ.splice(0, 50)); try { fetch(LOG_URL, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain"}, body:b}); } catch(e) {} }
 function logEv(name, p){ if (!LOG_URL) return; p = p || {}; const it = (p.items||[])[0] || {}; const u = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {};
@@ -380,6 +382,8 @@ function load(d){
   DATA = d.items;
   $("#upd").textContent = "оновлено " + d.updated.split("-").reverse().join(".");
   render();
+  const it = OPEN_ID && DATA.find(x => x.id === OPEN_ID);
+  if (it) openItem(it);
 }
 loadFav(() => {
 if (window.__DATA) load(window.__DATA);

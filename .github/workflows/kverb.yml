@@ -1,0 +1,38 @@
+name: Репости KVERB
+on:
+  schedule:
+    - cron: "0 7-17 * * 1-5"   # щогодини 9:00–19:00 за Києвом (зима), пн–пт
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+jobs:
+  repost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TG_TOKEN: ${{ secrets.TG_TOKEN }}
+      DIGEST_KEY: ${{ secrets.DIGEST_KEY }}
+      APPS_URL: ${{ vars.APPS_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Нові пересилання
+        id: kverb
+        run: python scripts/kverb.py
+      - name: Commit
+        if: steps.kverb.outputs.drafts != ''
+        run: |
+          git config user.name "catalog-bot"
+          git config user.email "catalog-bot@users.noreply.github.com"
+          git add drafts
+          git commit -m "Чернетки репостів: ${{ steps.kverb.outputs.drafts }}"
+          git pull --rebase -q && git push
+      - name: Чернетки в Telegram
+        if: steps.kverb.outputs.drafts != ''
+        run: python scripts/notify_repost.py ${{ steps.kverb.outputs.drafts }}

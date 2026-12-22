@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -25,7 +28,7 @@ jobs:
           git config user.name "catalog-bot"
           git config user.email "catalog-bot@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || (git commit -m "Автооновлення каталогу $(date +%F)" && git push)
+          git diff --cached --quiet || (git commit -m "Автооновлення каталогу $(date +%F)" && git pull --rebase -q && git push)
       - name: Чернетка добірки в Telegram
         if: steps.changes.outputs.draft != '' && vars.APPS_URL != ''
         env:
